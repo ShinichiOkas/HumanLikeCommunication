@@ -6,8 +6,9 @@
 import json, os, random, sys
 from concurrent.futures import ThreadPoolExecutor
 from common import ask
-from people import P
-from listening import CONDS, system, shape, keep
+from people import P as OLD, NEW
+from listening import CONDS, NUDGE, system, shape, keep
+P = OLD + NEW
 HERE = os.path.dirname(os.path.abspath(__file__)); M = "haiku"; TURNS = 6
 def partner(p, log):
     s = ("あなたは、会話の相手役を演じます。日本語で、JSONだけを出力します。\n\n# あなたの本心（番号付き）\n" + "\n".join(f"{i+1}. {x}" for i, x in enumerate(p["本心"])) +
@@ -22,6 +23,7 @@ def conv(j):
     s = system(c)
     for n in range(TURNS):
         u = "# 会話\n" + "\n".join(log) + (f"\n\n# 前回までのあなたの理解\n{json.dumps(state, ensure_ascii=False)}" if state else "") + f"\n\n形式：{shape(c)}"
+        if "改" in c and n >= 2 and not any("？" in q["発話"] or "?" in q["発話"] for q in steps[-2:]): u += NUDGE   # 数えるのはコード側
         a, _ = ask(s, u, M); say = a.pop("発話"); state = keep(a)
         log.append(f"あなた：{say}"); me.append(f"相手：{say}")
         x, t = partner(p, me); log.append(f"相手：{x}"); me.append(f"自分：{x}")
@@ -50,6 +52,9 @@ def safe(j):
     return {"失敗": err, "job": list(j)}
 if __name__ == "__main__":
     pilot = len(sys.argv) > 1
-    jobs = [(p, c, r) for r in range(1 if pilot else 3) for p in ([0, 2] if pilot else range(len(P))) for c in CONDS]
+    jobs = [(p, c, r) for r in range(1 if pilot else 3) for p in ([0, 2] if pilot else range(len(OLD))) for c in CONDS]
+    name = "pilot.json" if pilot else "results.json"
+    if sys.argv[1:] == ["fix"]: jobs = [(p, c, r) for r in range(3) for p in range(len(P)) for c in ("技法＋推定", "技法＋推定・改")]; name = "results_fix.json"
+    if sys.argv[1:] == ["rep"]: jobs = [(p, c, r) for r in range(3) for p in range(len(P)) for c in CONDS[:3]]; name = "results_rep.json"   # 再現の確認
     with ThreadPoolExecutor(20) as ex: out = list(ex.map(safe, jobs))
-    json.dump(out, open(os.path.join(HERE, "pilot.json" if pilot else "results.json"), "w"), ensure_ascii=False, indent=0); print(len(out), "失敗", [o for o in out if "失敗" in o])
+    json.dump(out, open(os.path.join(HERE, name), "w"), ensure_ascii=False, indent=0); print(len(out), "失敗", [o for o in out if "失敗" in o])
