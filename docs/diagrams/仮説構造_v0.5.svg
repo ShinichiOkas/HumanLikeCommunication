@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1965" width="1480" height="1965" role="img" aria-labelledby="ti de" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic',Meiryo,sans-serif">
+<title id="ti">相手を理解し自分の考えを持つ仕組み 仮説構造 v0.5</title><desc id="de">相手の発話から考えを推定し、相手の立場とは独立に自分の考えを作り、確信が高い推定があるときに意見を少しずつ出す循環の図。</desc><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F56A8"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C4551A"/></marker>
+</defs>
+<rect width="1480" height="1965" fill="#FAFAF8"/>
+<text x="40" y="50" font-size="26" fill="#22262B" font-weight="700" text-anchor="start">相手を理解し、自分の考えを持つ仕組みの仮説</text>
+<text x="40" y="78" font-size="15" fill="#5B636D" font-weight="400" text-anchor="start">v0.5 ／ 2026-12-26 ／ 試験の相手はすべてAI。⑥は③に統合したため欠番</text>
+<rect x="880" y="32" width="18" height="18" rx="4" fill="#1F56A8"/>
+<text x="906" y="47" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="start">もとの仮説・ご指摘</text>
+<rect x="1068" y="32" width="18" height="18" rx="4" fill="#C4551A"/>
+<text x="1094" y="47" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">調査を受けて足した部分</text>
+<rect x="1290" y="31" width="42" height="20" rx="10" fill="#1D7A4C"/>
+<text x="1311" y="46" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
+<text x="1340" y="47" font-size="15" fill="#1D7A4C" font-weight="700" text-anchor="start">v0.4 からの変更</text>
+<rect x="40" y="110" width="280" height="630" rx="14" fill="#F0F1F3" stroke="#C9CDD3" stroke-width="1.5"/>
+<text x="180" y="140" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">相手</text>
+<text x="490" y="140" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">二人の間（会話）</text>
+<rect x="740" y="110" width="700" height="630" rx="14" fill="#F0F4FA" stroke="#C9CDD3" stroke-width="1.5"/>
+<text x="1090" y="140" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">エージェントの内側</text>
+<rect x="70" y="320" width="220" height="170" rx="10" fill="#22262B" stroke="#22262B" stroke-width="2"/>
+<circle cx="70" cy="320" r="13" fill="#1F56A8"/>
+<text x="70" y="325" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="180" y="380" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">相手の考え</text>
+<text x="180" y="410" font-size="15" fill="#D5D8DC" font-weight="400" text-anchor="middle">直接は見えない</text>
+<text x="180" y="444" font-size="15" fill="#FFB98F" font-weight="700" text-anchor="middle">聴かれることで変わる</text>
+<rect x="390" y="165" width="200" height="120" rx="10" fill="#fff" stroke="#1F56A8" stroke-width="2"/>
+<circle cx="390" cy="165" r="13" fill="#1F56A8"/>
+<text x="390" y="170" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="490" y="203" font-size="18" fill="#22262B" font-weight="700" text-anchor="middle">相手の発話</text>
+<text x="490" y="232" font-size="13" fill="#1F56A8" font-weight="700" text-anchor="middle">自分から話す（今はほぼ全部）</text>
+<text x="490" y="258" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">こちらに反応する</text>
+<circle cx="390" cy="345" r="13" fill="#1F56A8"/>
+<text x="390" y="350" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">12</text>
+<text x="412" y="351" font-size="16" fill="#22262B" font-weight="700" text-anchor="start">きっかけの配分</text>
+<text x="390" y="378" font-size="13" fill="#5B636D" font-weight="400" text-anchor="start">今</text>
+<rect x="390" y="384" width="200" height="16" rx="3" fill="#F3C9B0"/><rect x="390" y="384" width="200" height="16" rx="3" fill="#1F56A8"/>
+<text x="390" y="424" font-size="13" fill="#5B636D" font-weight="400" text-anchor="start">仮の目標</text>
+<rect x="390" y="430" width="200" height="16" rx="3" fill="#F3C9B0"/><rect x="390" y="430" width="140" height="16" rx="3" fill="#1F56A8"/>
+<text x="590" y="378" font-size="13" fill="#22262B" font-weight="700" text-anchor="end">相手 100：0 自分</text>
+<text x="590" y="424" font-size="13" fill="#22262B" font-weight="700" text-anchor="end">相手 70：30 自分</text>
+<text x="490" y="470" font-size="13" fill="#C4551A" font-weight="700" text-anchor="middle">固定せず、主導を交代しながら</text>
+<rect x="390" y="550" width="200" height="140" rx="10" fill="#fff" stroke="#1F56A8" stroke-width="2"/>
+<circle cx="390" cy="550" r="13" fill="#1F56A8"/>
+<text x="390" y="555" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="490" y="587" font-size="18" fill="#22262B" font-weight="700" text-anchor="middle">打診と意見</text>
+<rect x="543" y="556" width="42" height="20" rx="10" fill="#1D7A4C"/>
+<text x="564" y="571" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
+<text x="490" y="614" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">相手の言葉を言い直す</text>
+<text x="490" y="640" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">意見を少しずつ言う</text>
+<text x="490" y="666" font-size="14" fill="#1F56A8" font-weight="700" text-anchor="middle">自分から話題を出す</text>
+<rect x="775" y="165" width="430" height="240" rx="10" fill="#fff" stroke="#1F56A8" stroke-width="2"/>
+<circle cx="775" cy="165" r="13" fill="#1F56A8"/>
+<text x="775" y="170" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="990" y="198" font-size="20" fill="#22262B" font-weight="700" text-anchor="middle">相手の考えの推定</text>
+<rect x="797" y="214" width="122" height="66" rx="8" fill="#DCE8F8" stroke="#1F56A8" stroke-width="3"/>
+<text x="858" y="241" font-size="16" fill="#22262B" font-weight="700" text-anchor="middle">仮説 A</text>
+<text x="858" y="265" font-size="14" fill="#1F56A8" font-weight="700" text-anchor="middle">確信が高い</text>
+<rect x="929" y="214" width="122" height="66" rx="8" fill="#fff" stroke="#1F56A8" stroke-width="1.6"/>
+<text x="990" y="241" font-size="16" fill="#22262B" font-weight="700" text-anchor="middle">仮説 B</text>
+<text x="990" y="265" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">ありうる</text>
+<rect x="1061" y="214" width="122" height="66" rx="8" fill="#fff" stroke="#1F56A8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1122" y="241" font-size="16" fill="#22262B" font-weight="700" text-anchor="middle">仮説 C</text>
+<text x="1122" y="265" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">弱い</text>
+<text x="990" y="308" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="middle">「分かり合えた」は、確信が高い仮説がある状態</text>
+<line x1="797" y1="322" x2="1183" y2="322" stroke="#D5DBE4"/>
+<text x="797" y="348" font-size="14" fill="#C4551A" font-weight="700" text-anchor="start">それぞれに記録するもの</text>
+<text x="797" y="370" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">根拠となる発話 ／ 当てはまる範囲 ／ 状態（⑧）</text>
+<text x="797" y="392" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">出どころ：本人が言った・同意しただけ・こちらの推測</text>
+<rect x="1268" y="215" width="150" height="130" rx="10" fill="#fff" stroke="#1F56A8" stroke-width="2"/>
+<circle cx="1268" cy="215" r="13" fill="#1F56A8"/>
+<text x="1268" y="220" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">7</text>
+<text x="1343" y="262" font-size="16" fill="#22262B" font-weight="700" text-anchor="middle">過去に知った</text>
+<text x="1343" y="285" font-size="16" fill="#22262B" font-weight="700" text-anchor="middle">相手の考え</text>
+<text x="1343" y="316" font-size="14" fill="#C4551A" font-weight="700" text-anchor="middle">正解でなく出発点</text>
+<path d="M1268 262H1208" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
+<path d="M1205 308H1265" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="820" y="684" font-size="13" fill="#1F56A8" font-weight="700" text-anchor="middle">理由を2つ確かめたら</text>
+<text x="820" y="702" font-size="13" fill="#1F56A8" font-weight="700" text-anchor="middle">意見を言う</text>
+<rect x="799" y="710" width="42" height="20" rx="10" fill="#1D7A4C"/>
+<text x="820" y="725" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
+<rect x="905" y="550" width="300" height="140" rx="10" fill="#fff" stroke="#1F56A8" stroke-width="2"/>
+<circle cx="905" cy="550" r="13" fill="#1F56A8"/>
+<text x="905" y="555" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="1055" y="588" font-size="20" fill="#22262B" font-weight="700" text-anchor="middle">自分の考え</text>
+<text x="1055" y="616" font-size="15" fill="#C4551A" font-weight="700" text-anchor="middle">相手の立場を見る前に作る</text>
+<text x="1055" y="642" font-size="14" fill="#22262B" font-weight="400" text-anchor="middle">立場・理由・確かさ・変わる条件</text>
+<text x="1055" y="668" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="middle">まとまるほど発話量が増える</text>
+<rect x="1268" y="520" width="150" height="82" rx="10" fill="#fff" stroke="#C4551A" stroke-width="2"/>
+<circle cx="1268" cy="520" r="13" fill="#C4551A"/>
+<text x="1268" y="525" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">10</text>
+<text x="1343" y="556" font-size="16" fill="#22262B" font-weight="700" text-anchor="middle">自分の核</text>
+<text x="1343" y="581" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">迷ったときの裁き方</text>
+<rect x="1268" y="640" width="150" height="82" rx="10" fill="#fff" stroke="#C4551A" stroke-width="2"/>
+<circle cx="1268" cy="640" r="13" fill="#C4551A"/>
+<text x="1268" y="645" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">11</text>
+<text x="1343" y="676" font-size="16" fill="#22262B" font-weight="700" text-anchor="middle">自分の材料</text>
+<text x="1343" y="701" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">知識・過去の発言</text>
+<path d="M1268 575H1208" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<path d="M1268 670H1208" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<path d="M180 320V225H387" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="245" y="215" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="middle">話す</text>
+<path d="M590 225H772" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="664" y="215" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="middle">読み取る</text>
+<path d="M390 600H150V493" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="268" y="590" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="middle">引き出す</text>
+<path d="M390 645H210V493" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="355" y="667" font-size="15" fill="#C4551A" font-weight="700" text-anchor="middle">形づくる</text>
+<path d="M775 385H680V575H593" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="672" y="508" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="end">何を</text>
+<text x="672" y="529" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="end">確かめるか</text>
+<path d="M985 405V547" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="995" y="470" font-size="14" fill="#C4551A" font-weight="700" text-anchor="start">話された事実と</text>
+<text x="995" y="490" font-size="14" fill="#C4551A" font-weight="700" text-anchor="start">理由は材料に</text>
+<path d="M1118 405V462" fill="none" stroke="#C4551A" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#o)"/>
+<path d="M1108 470L1128 490M1128 470L1108 490" stroke="#C4551A" stroke-width="4" stroke-linecap="round"/>
+<text x="1136" y="474" font-size="14" fill="#C4551A" font-weight="700" text-anchor="start">立場や望みに</text>
+<text x="1136" y="494" font-size="14" fill="#C4551A" font-weight="700" text-anchor="start">寄せない</text>
+<path d="M905 640H836" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
+<path d="M804 640H593" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
+<path d="M820 622L838 640L820 658L802 640z" fill="#fff" stroke="#1F56A8" stroke-width="2.5"/>
+<path d="M820 405V619" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="830" y="440" font-size="14" fill="#1F56A8" font-weight="700" text-anchor="start">確信が低いと</text>
+<text x="830" y="460" font-size="14" fill="#1F56A8" font-weight="700" text-anchor="start">意見を</text>
+<text x="830" y="480" font-size="14" fill="#1F56A8" font-weight="700" text-anchor="start">言いづらい</text>
+<text x="665" y="630" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="middle">少しずつ出す</text>
+<rect x="40" y="765" width="1400" height="230" rx="14" fill="#fff" stroke="#C9CDD3" stroke-width="1.5"/>
+<text x="66" y="800" font-size="18" fill="#22262B" font-weight="700" text-anchor="start">ここまでの試験で分かったこと</text>
+<rect x="340" y="783" width="42" height="20" rx="10" fill="#1D7A4C"/>
+<text x="361" y="798" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
+<text x="398" y="800" font-size="14" fill="#5B636D" font-weight="400" text-anchor="start">相手役も採点もAI。人では未確認</text>
+<rect x="60" y="822" width="264" height="152" rx="10" fill="#F7F9FC" stroke="#1F56A8" stroke-width="1.4"/>
+<circle cx="84" cy="844" r="13" fill="#1F56A8"/>
+<text x="84" y="849" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="104" y="850" font-size="16" fill="#22262B" font-weight="700" text-anchor="start">仮説の一覧を持つ</text>
+<text x="74" y="884" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">本心を当てる力は上がらない。</text>
+<text x="74" y="906" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">確信した誤りは減りそう</text>
+<text x="74" y="950" font-size="15" fill="#1D7A4C" font-weight="700" text-anchor="start">→ 残す</text>
+<rect x="334" y="822" width="264" height="152" rx="10" fill="#F7F9FC" stroke="#1F56A8" stroke-width="1.4"/>
+<circle cx="358" cy="844" r="13" fill="#1F56A8"/>
+<text x="358" y="849" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="378" y="850" font-size="16" fill="#22262B" font-weight="700" text-anchor="start">傾聴の技法</text>
+<text x="348" y="884" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">分かってもらえた感じは上がる。</text>
+<text x="348" y="906" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">本心を当てる力は上がらない</text>
+<text x="348" y="950" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 残す・改良が必要</text>
+<rect x="608" y="822" width="264" height="152" rx="10" fill="#F7F9FC" stroke="#1F56A8" stroke-width="1.4"/>
+<circle cx="632" cy="844" r="13" fill="#1F56A8"/>
+<text x="632" y="849" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="652" y="850" font-size="16" fill="#22262B" font-weight="700" text-anchor="start">先に自分の考えを作る</text>
+<text x="622" y="884" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">相手に合わせて動く幅が減る。</text>
+<text x="622" y="906" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">2回とも同じ結果</text>
+<text x="622" y="950" font-size="15" fill="#1D7A4C" font-weight="700" text-anchor="start">→ 採用</text>
+<rect x="882" y="822" width="264" height="152" rx="10" fill="#F7F9FC" stroke="#1F56A8" stroke-width="1.4"/>
+<text x="906" y="851" font-size="20" fill="#1F56A8" font-weight="700" text-anchor="middle">◇</text>
+<text x="926" y="850" font-size="16" fill="#22262B" font-weight="700" text-anchor="start">理解してから意見を言う</text>
+<text x="896" y="884" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">押しつけ感は減る。ただし主に</text>
+<text x="896" y="906" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">言う回数が減ったため</text>
+<text x="896" y="950" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 仮に採用・要確認</text>
+<rect x="1156" y="822" width="264" height="152" rx="10" fill="#F7F9FC" stroke="#1F56A8" stroke-width="1.4"/>
+<circle cx="1180" cy="844" r="13" fill="#1F56A8"/>
+<text x="1180" y="849" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">12</text>
+<text x="1200" y="850" font-size="16" fill="#22262B" font-weight="700" text-anchor="start">きっかけの配分</text>
+<text x="1170" y="884" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">「言ってよい」と許しても、</text>
+<text x="1170" y="906" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">聞かれるまで言わない</text>
+<text x="1170" y="950" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 未着手</text>
+<g transform="translate(0 250)">
+<rect x="40" y="765" width="1400" height="240" rx="14" fill="#fff" stroke="#C9CDD3" stroke-width="1.5"/>
+<circle cx="66" cy="794" r="13" fill="#C4551A"/>
+<text x="66" y="799" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="90" y="800" font-size="18" fill="#22262B" font-weight="700" text-anchor="start">自分の考えの作り方（迎合を避ける順序）</text>
+<rect x="462" y="783" width="42" height="20" rx="10" fill="#1D7A4C"/>
+<text x="483" y="798" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
+<text x="520" y="800" font-size="14" fill="#1D7A4C" font-weight="700" text-anchor="start">2回試して再現：相手に合わせて動く幅が 1.23 → 0.37、1.03 → -0.33</text>
+<rect x="66" y="822" width="240" height="96" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.6"/>
+<text x="186" y="850" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">話題だけ取り出す</text>
+<text x="186" y="877" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">相手の望みは別の欄へ</text>
+<text x="186" y="899" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">事実だけを次に渡す</text>
+<path d="M306 870H339" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<rect x="342" y="822" width="240" height="96" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.6"/>
+<text x="462" y="850" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">理由を並べる</text>
+<text x="462" y="877" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">核と材料から</text>
+<text x="462" y="899" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">賛否の両方を出す</text>
+<path d="M582 870H615" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<rect x="618" y="822" width="240" height="96" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.6"/>
+<text x="738" y="850" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">いったん決める</text>
+<text x="738" y="877" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">立場と確かさを</text>
+<text x="738" y="899" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">記録に残す</text>
+<path d="M858 870H891" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<rect x="894" y="822" width="240" height="96" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.6"/>
+<text x="1014" y="850" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">相手と比べる</text>
+<text x="1014" y="877" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">ここで初めて</text>
+<text x="1014" y="899" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">③を見る</text>
+<path d="M1134 870H1167" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<rect x="1170" y="822" width="240" height="96" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.6"/>
+<text x="1290" y="850" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">変えるか決める</text>
+<text x="1290" y="877" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">動いた理由も</text>
+<text x="1290" y="899" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">記録する</text>
+<text x="66" y="952" font-size="15" fill="#1D7A4C" font-weight="700" text-anchor="start">変えてよい：新しい事実、気づいていなかった理由</text>
+<text x="66" y="980" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">変えない：同じ主張の繰り返し、強い口調、落胆や不機嫌</text>
+<text x="760" y="952" font-size="15" fill="#22262B" font-weight="700" text-anchor="start">③が変えてよいのは「いつ・どう言うか」だけ。</text>
+<text x="760" y="980" font-size="15" fill="#22262B" font-weight="700" text-anchor="start">「何を考えるか」は変えない。</text>
+<rect x="40" y="1030" width="1400" height="200" rx="14" fill="#fff" stroke="#C9CDD3" stroke-width="1.5"/>
+<circle cx="66" cy="1059" r="13" fill="#C4551A"/>
+<text x="66" y="1064" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">10</text>
+<text x="90" y="1065" font-size="18" fill="#22262B" font-weight="700" text-anchor="start">自分の核の中身</text>
+<text x="240" y="1065" font-size="14" fill="#1D7A4C" font-weight="700" text-anchor="start">「優先」だけ1回試験。軸に強弱の順は付けない</text>
+<rect x="66" y="1086" width="328" height="126" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.6"/>
+<text x="82" y="1114" font-size="17" fill="#22262B" font-weight="700" text-anchor="start">優先</text>
+<text x="82" y="1140" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">価値がぶつかったとき、</text>
+<text x="82" y="1161" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">どちらを取るか。逆になる条件</text>
+<text x="82" y="1193" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 考えの向きを決める</text>
+<rect x="406" y="1086" width="328" height="126" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.6"/>
+<text x="422" y="1114" font-size="17" fill="#22262B" font-weight="700" text-anchor="start">見方</text>
+<text x="422" y="1140" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">人や世の中がどう動くか。</text>
+<text x="422" y="1161" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">外れることもある見立て</text>
+<text x="422" y="1193" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 理由を生む</text>
+<rect x="746" y="1086" width="328" height="126" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.6"/>
+<text x="762" y="1114" font-size="17" fill="#22262B" font-weight="700" text-anchor="start">関心</text>
+<text x="762" y="1140" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">自分から尋ねたくなる、</text>
+<text x="762" y="1161" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">具体的な問い</text>
+<text x="762" y="1193" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 話題のきっかけになる</text>
+<rect x="1086" y="1086" width="328" height="126" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.6"/>
+<text x="1102" y="1114" font-size="17" fill="#22262B" font-weight="700" text-anchor="start">未決</text>
+<text x="1102" y="1140" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">自分でもまだ</text>
+<text x="1102" y="1161" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">答えが出ていない問い</text>
+<text x="1102" y="1193" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 一緒に考える余地になる</text>
+<g transform="translate(0 580)">
+<rect x="40" y="675" width="1400" height="250" rx="14" fill="#fff" stroke="#C9CDD3" stroke-width="1.5"/>
+<circle cx="66" cy="703" r="13" fill="#C4551A"/>
+<text x="66" y="708" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">8</text>
+<text x="90" y="709" font-size="18" fill="#22262B" font-weight="700" text-anchor="start">③の中の、一つの推定がたどる状態</text>
+<rect x="80" y="790" width="130" height="50" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="2"/>
+<text x="145" y="821" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">兆し</text>
+<rect x="300" y="790" width="130" height="50" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="2"/>
+<text x="365" y="821" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">仮説</text>
+<rect x="520" y="790" width="130" height="50" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="2"/>
+<text x="585" y="821" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">打診中</text>
+<rect x="740" y="790" width="130" height="50" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="2"/>
+<text x="805" y="821" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">確信が高い</text>
+<rect x="960" y="790" width="130" height="50" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="2"/>
+<text x="1025" y="821" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">要再確認</text>
+<rect x="1180" y="790" width="130" height="50" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="2"/>
+<text x="1245" y="821" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">過去</text>
+<path d="M210 815H297" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="254" y="836" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">根拠が</text>
+<text x="254" y="853" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">重なる</text>
+<path d="M430 815H517" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="474" y="836" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">確かめる</text>
+<text x="474" y="853" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">価値あり</text>
+<path d="M650 815H737" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="694" y="836" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">自分の言葉</text>
+<text x="694" y="853" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">で認める</text>
+<path d="M870 815H957" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="914" y="836" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">矛盾や</text>
+<text x="914" y="853" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">時間の経過</text>
+<path d="M1090 815H1177" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="1134" y="836" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">変わって</text>
+<text x="1134" y="853" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">いた</text>
+<path d="M570 790V765H395V787" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="482" y="758" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">あいまいな反応</text>
+<path d="M1025 787V735H345V787" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)" marker-start="url(#o)"/>
+<text x="740" y="728" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">時間がたつ ⇄ また話題になる</text>
+<rect x="520" y="872" width="130" height="38" rx="10" fill="#fff" stroke="#C4551A" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="585" y="897" font-size="16" fill="#22262B" font-weight="700" text-anchor="middle">棄却</text>
+<path d="M585 840V869" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="596" y="861" font-size="13" fill="#5B636D" font-weight="400" text-anchor="start">否定</text>
+<path d="M520 891H145V843" fill="none" stroke="#C4551A" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="330" y="884" font-size="13" fill="#5B636D" font-weight="400" text-anchor="middle">否定の仕方が、次の手がかりになる</text>
+<text x="1000" y="888" font-size="14" fill="#C4551A" font-weight="700" text-anchor="middle">「うん」だけでは確信を上げない。</text>
+<text x="1000" y="909" font-size="14" fill="#C4551A" font-weight="700" text-anchor="middle">相手が自分の言葉で広げたときに上げる。</text>
+<rect x="40" y="945" width="1400" height="165" rx="14" fill="#fff" stroke="#C9CDD3" stroke-width="1.5"/>
+<circle cx="66" cy="973" r="13" fill="#C4551A"/>
+<text x="66" y="978" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">9</text>
+<text x="90" y="979" font-size="18" fill="#22262B" font-weight="700" text-anchor="start">考えが分かれるときの種類と、次の一手</text>
+<rect x="66" y="995" width="328" height="98" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.5"/>
+<text x="80" y="1021" font-size="17" fill="#22262B" font-weight="700" text-anchor="start">競合</text>
+<text x="380" y="1021" font-size="14" fill="#5B636D" font-weight="400" text-anchor="end">こちらが絞れていない</text>
+<text x="80" y="1048" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">例：仕事の疲れ？ 人間関係の疲れ？</text>
+<text x="80" y="1077" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 見分けがつく質問をする</text>
+<rect x="406" y="995" width="328" height="98" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.5"/>
+<text x="420" y="1021" font-size="17" fill="#22262B" font-weight="700" text-anchor="start">両価</text>
+<text x="720" y="1021" font-size="14" fill="#5B636D" font-weight="400" text-anchor="end">相手の中に両方ある</text>
+<text x="420" y="1048" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">例：辞めたい、でも辞めたくない</text>
+<text x="420" y="1077" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 絞らず、両方を映し返す</text>
+<rect x="746" y="995" width="328" height="98" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.5"/>
+<text x="760" y="1021" font-size="17" fill="#22262B" font-weight="700" text-anchor="start">場合分け</text>
+<text x="1060" y="1021" font-size="14" fill="#5B636D" font-weight="400" text-anchor="end">場面によって違う</text>
+<text x="760" y="1048" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">例：仕事では慎重、趣味では大胆</text>
+<text x="760" y="1077" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 範囲を付けて両方残す</text>
+<rect x="1086" y="995" width="328" height="98" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.5"/>
+<text x="1100" y="1021" font-size="17" fill="#22262B" font-weight="700" text-anchor="start">変化</text>
+<text x="1400" y="1021" font-size="14" fill="#5B636D" font-weight="400" text-anchor="end">前と今で違う</text>
+<text x="1100" y="1048" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">例：以前は反対、今は賛成</text>
+<text x="1100" y="1077" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 古いほうを「過去」にする</text>
+</g>
+</g>
+</svg>
