@@ -136,7 +136,7 @@ async function speak(say, me, more) {   // 一息ずつ話す。書き始めた�
 }
 function idle(me) {               // 間が空いたら、一度だけ自分から話す。新しくは考えず、用意してあった一言を使う
   const t = mind?.発話?.間が空いたら; clearTimeout(idleT); if (!t || $("self").ariaPressed !== "true") return;
-  idleT = setTimeout(() => { if (me !== turn) return; if ($("box").value.trim() || document.hidden) return idle(me); mind.発話.間が空いたら = ""; speak([t], me, { 自分から: true }); }, 22000);
+  idleT = setTimeout(() => { if (me !== turn) return; if ($("box").value.trim() || document.hidden) return idle(me); mind.発話.間が空いたら = ""; speak([t], me, { 自分から: true }); }, 40000);
 }
 
 // ── 操作 ──
