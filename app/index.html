@@ -33,7 +33,8 @@ textarea:focus{outline:0;border-color:var(--bt)}#send{background:var(--b);color:
 #mind p{margin:6px 0}#mind small{font-size:13px;opacity:.88;display:block}
 #p3{flex:1 0 auto}.h{margin-top:10px;padding:10px 0 0;border-top:1px solid #ffffff47}.h b{font-weight:700}.h button{min-height:44px;padding:0 10px 0 0;font-size:13px;color:#fff}.h button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .lv{height:6px;border-radius:3px;background:#ffffff38;margin:7px 0 5px}.lv i{display:block;height:100%;border-radius:3px;background:#fff}
-#gate{background:var(--ink);color:var(--bg)}#p4{background:var(--o)}
+#gate{background:var(--ink);color:var(--bg)}#gate h3{font-size:14px;margin:12px 0 2px}#p4{background:var(--o)}#p7{background:var(--bg);color:var(--ink)}#p7 h3{font-size:14px;margin:14px 0 2px}.k{border-top:1px solid var(--line);padding:8px 0 0}.k button{min-height:44px;padding:0 12px 0 0;font-size:13px;color:var(--bt)}.k input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:6px 10px;border:2px solid var(--bt);border-radius:8px;background:var(--bg);color:var(--ink)}.past b{color:var(--sub);font-weight:400}
+.src{font-size:13px;color:var(--sub);padding:2px 15px}.src a{color:var(--bt);margin-right:10px;display:inline-block;padding:4px 0}#p4 .web{min-height:44px;padding:0 12px;margin:2px 0 6px;color:#fff;border:1px solid #ffffff80;font-size:14px}#p4 .web[aria-pressed=true]{background:#fff;color:#8f3a10;font-weight:700}#p4 .web:disabled{opacity:.6}#p4 h3{font-size:14px;margin:14px 0 2px}#p4 a{color:#fff}#p4 .note{font-size:14px}#p4 details{border-top:1px solid #ffffff47;margin-top:14px}#p4 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
 .big{font-size:19px;line-height:1.45;font-weight:700}.now h2 span::after{content:"考え中…"}
 dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);max-width:min(440px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#0008}dialog div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}dialog button{min-height:44px;padding:0 16px;font-weight:700}
 @media(max-width:640px){main,main.solo{grid-template-columns:minmax(0,1fr)}main:not(.solo) #talk{display:none}header{padding:4px 12px;gap:0}h1{font-size:16px}header button{padding:0 7px}}
@@ -41,14 +42,14 @@ dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);max-wid
 <header><h1>聴いて考える相手</h1><button id="self" aria-pressed="true">AIからも話す</button><button id="peek" aria-pressed="true">頭の中</button><button id="reset">消す</button><claude-header></claude-header></header>
 <main id="main"><div id="talk"><div id="log" aria-live="polite"></div><div id="st" role="status"></div>
 <form id="f"><textarea id="box" rows="1" placeholder="続けて送っても遮っても大丈夫" aria-label="話す"></textarea><button id="send">送る</button></form></div>
-<aside id="mind" aria-label="AIの頭の中"><section id="p3"></section><section id="gate"></section><section id="p4"></section></aside></main>
-<dialog id="dlg"><p><b>会話と頭の中をすべて消しますか？</b><br>元には戻せません。</p><div><button id="no">やめる</button><button id="yes">消す</button></div></dialog>
+<aside id="mind" aria-label="AIの頭の中"><section id="p3"></section><section id="gate"></section><section id="p4"></section><section id="p7"></section></aside></main>
+<dialog id="dlg"><p><b>会話、頭の中、プロファイルをすべて消しますか？</b><br>元には戻せません。</p><div><button id="no">やめる</button><button id="yes">消す</button></div></dialog>
 <script src="mind.js"></script>
 <script type="module">
 const $ = i => document.getElementById(i), MODEL = "claude-haiku-5-5";
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-let ms = [], mind = null, marks = {}, sample, col = null, stateDoc = null, ctl = null, turn = 0, speaking = false, composing = false, typedAt = 0, idleT = 0, waitT = 0, loaded = false, lastModel = "";
+let ms = [], brain = null, cue = "", chimed = 0, marks = {}, sample, col = null, stateDoc = null, ctl = null, turn = 0, speaking = false, composing = false, typedAt = 0, idleT = 0, waitT = 0, loaded = false, lastModel = "", canSearch = false;
 const ORDER = ["わかってる", "ずれてる", "押しつけ", "聞きすぎ"];
 const warn = e => { console.error(e); $("st").textContent = "保存できませんでした。話は続けられますが、閉じると消えます。"; };
 
@@ -56,7 +57,7 @@ const warn = e => { console.error(e); $("st").textContent = "保存できませ�
 const q = {}; // 一つの文書には一度に一つずつ書く
 const put = (k, ref, v) => ref && (q[k] = (q[k] || Promise.resolve()).then(() => ref.set(JSON.parse(JSON.stringify(v)))).catch(warn));
 const saveMsg = m => put(m.id, col && col.doc(m.id), m);
-const saveMind = () => put("state", stateDoc, { mind, marks });
+let saveT = 0; const saveMind = () => { clearTimeout(saveT); saveT = setTimeout(() => brain && put("state", stateDoc, { mind: brain.S, marks }), 400); };
 let lastAt = 0;
 function add(who, text, more = {}) { const at = lastAt = Math.max(Date.now(), lastAt + 1); const m = { id: "m" + at, who, text, at, ...more }; ms.push(m); saveMsg(m); draw(m); return m; }
 
@@ -67,7 +68,7 @@ function draw(m) {
   const L = $("log"), d = day(m.at); if (d !== drawnDay) { drawnDay = d; L.append(el("div", "day", d)); }
   if (m.who === "me") L.append(el("div", "m me", m.text));
   else {
-    const r = el("div", "row"); r.id = m.id; r.append(el("div", "m ai", m.text)); if (m.cut) r.append(el("div", "cut", "言いかけてやめた"));
+    const r = el("div", "row"); r.id = m.id; r.append(el("div", "m ai", m.text)); if (m.cut) r.append(el("div", "cut", "言いかけてやめた")); links(r, m.出典);
     if (m.last) feedback(r, m); L.append(r);
   }
   L.scrollTop = L.scrollHeight;
@@ -79,51 +80,70 @@ function feedback(r, m) {
   r.append(f); $("log").scrollTop = $("log").scrollHeight;
 }
 
+function links(r, urls) { if (!urls?.length) return; const d = el("div", "src", "調べた先："); urls.filter(u => /^https:\/\//.test(u)).forEach(u => { const a = el("a", "", new URL(u).hostname.replace(/^www\./, "")); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; d.append(a); }); r.append(d); }
+
 // ── 頭の中の表示 ──
 const LV = { 高: 100, 中: 55, 低: 20 };
 function head(p, t, s) { p.replaceChildren(); const h = el("h2", "", t); h.append(el("span", "", s || "")); p.append(h); return p; }
-function show(stage = "", now = mind) {   // now：考えている途中の頭の中。話し終えるまで mind には入れない
-  const s = now?.推定, g = now?.門, v = now?.考え;
-  const a = head($("p3"), "③ あなたの考えの推定"); a.classList.toggle("now", stage === "③");
-  if (!s) a.append(el("p", "", "まだ何も分かっていません。話すと、ここに仮説が並びます。"));
+let fixing = "";
+function karte() {      // ⑬ 本人が見て、直して、消せる
+  const c = head($("p7"), "⑬ あなたのプロファイル", brain?.S.カルテ.length ? brain.S.カルテ.filter(k => k.状態 === "今").length + "件" : ""), K = brain?.S.カルテ || [];
+  c.append(el("small", "", "あなたが自分で言った事実だけを書き足します。推測やAIの考えは載せません。あなただけが読めます。"));
+  if (!K.length) c.append(el("p", "", "まだ何も書かれていません。"));
+  for (const f of [...new Set(K.map(k => k.分野))]) { c.append(el("h3", "", f)); for (const k of K.filter(k => k.分野 === f)) {
+    const d = el("div", "k" + (k.状態 === "過去" ? " past" : "")); d.append(el("b", "", (k.状態 === "過去" ? "（過去）" : "") + k.文), el("small", "", `${day(k.at)}${k.もと ? ` ／ 「${k.もと}」` : ""}`));
+    if (fixing === k.id) { const i = el("input"), ok = el("button", "", "決める"); i.value = k.文; i.ariaLabel = "事実を直す"; ok.type = "button"; ok.onclick = () => { const v = i.value.trim(); fixing = ""; v && v !== k.文 ? brain.amend(k.id, "直す", v) : karte(); }; d.append(i, ok); setTimeout(() => i.focus()); }
+    else for (const [x, fn] of [["直す", () => { fixing = k.id; karte(); }], k.状態 === "今" ? ["過去にする", () => brain.amend(k.id, "過去")] : ["今に戻す", () => brain.amend(k.id, "今")], ["消す", () => brain.amend(k.id, "消す")]]) { const b = el("button", "", x); b.type = "button"; b.onclick = fn; d.append(b); }
+    c.append(d); } }
+}
+function show() {
+  if (!fixing) karte();
+  const t = brain?.cur(), g = t?.門, v = t?.考え;
+  const a = head($("p3"), "③ あなたの考えの推定"); a.classList.toggle("now", !!brain?.estimating());
+  if (!t) a.append(el("p", "", "まだ何も分かっていません。話すと、ここに仮説が並びます。"));
   else {
-    if (s.話題) a.append(el("small", "", "話題：" + s.話題));
-    for (const h of s.仮説 || []) { const d = el("div", "h"); d.append(el("b", "", h.主張.replace(/^相手(?=[はのが])/, "あなた"))); const l = el("div", "lv"), i = el("i"); i.style.width = (LV[h.確信] || 20) + "%"; l.append(i); d.append(l, el("small", "", `確信 ${h.確信} ／ ${h.出どころ}${h.根拠 ? ` ／ 「${h.根拠}」` : ""}`));
-      for (const x of ["合ってる", "違う"]) { const b = el("button", "", x); b.ariaPressed = String(marks[h.主張]?.印 === x); b.onclick = () => { if (marks[h.主張]?.印 === x) delete marks[h.主張]; else marks[h.主張] = { 印: x, 確信: h.確信, 出どころ: h.出どころ, 時刻: Date.now() }; saveMind(); show(stage, now); }; d.append(b); } a.append(d); }
-    if (s.関係) a.append(el("p", "", "分かれ方：" + s.関係)); if (s.次に確かめること) a.append(el("p", "", "次に確かめたい：" + s.次に確かめること));
+    a.append(el("small", "", "話題：" + t.問い));
+    for (const h of t.仮説 || []) { const d = el("div", "h"); d.append(el("b", "", h.主張.replace(/^相手(?=[はのが])/, "あなた"))); const l = el("div", "lv"), i = el("i"); i.style.width = (LV[h.確信] || 20) + "%"; l.append(i); d.append(l, el("small", "", `確信 ${h.確信} ／ ${h.出どころ}${h.根拠 ? ` ／ 「${h.根拠}」` : ""}`));
+      for (const x of ["合ってる", "違う"]) { const b = el("button", "", x); b.ariaPressed = String(marks[h.主張]?.印 === x); b.onclick = () => { if (marks[h.主張]?.印 === x) delete marks[h.主張]; else marks[h.主張] = { 印: x, 確信: h.確信, 出どころ: h.出どころ, 時刻: Date.now() }; saveMind(); show(); }; d.append(b); } a.append(d); }
+    if (t.関係) a.append(el("p", "", "分かれ方：" + t.関係)); if (t.目的) a.append(el("p", "", `目指していること：${t.目的.文}（${t.目的.出どころ}）`)); if (t.次) a.append(el("p", "", "次に確かめたい：" + t.次));
     a.append(el("small", "", "「合ってる・違う」は記録するだけで、AIには伝わりません。"));
   }
-  const b = head($("gate"), "◇ 意見を言う関門", !s?.話題 ? "" : g?.開 ? "開いた" : "閉じている");
-  b.append(el("small", "", !s?.話題 ? "話題ができると動きます。" : g.開 ? g.訳 : `あなたの言葉で確かめた理由や気持ち：${g.理由} ／ 2つ`));
-  const c = head($("p4"), "④ AI自身の考え"); c.classList.toggle("now", stage === "④");
-  if (!v) c.append(el("p", "", s && !s.話題 ? "考えを持つほどの話題は、まだありません。" : "話題ができると、あなたの望みを見ずに考えを作ります。"));
-  else { c.append(el("p", "big", v.考え), el("p", "", "決め手：" + v.決め手), el("small", "", `確かさ ${v.確かさ}${v.効いた核 && v.効いた核 !== "なし" ? ` ／ 核「${v.効いた核}」` : ""}`), el("small", "", "変わる条件：" + v.変わる条件)); }
-  if (now?.止めた事実?.length) c.append(el("p", "", "④に見せなかったこと"), el("small", "", now.止めた事実.join(" ／ ")));
+  const b = head($("gate"), "◇ 意見を言う関門", !t ? "" : g?.開 ? "開いた" : "閉じている");
+  b.append(el("small", "", !t ? "話題ができると動きます。" : g.開 ? g.訳 || "" : `あなたの言葉で確かめた理由や気持ち：${(g.確かめた || []).length} ／ 2つ`));
+  const R = brain?.S.振り返り || []; b.append(el("h3", "", "⑮ AIの目的" + (brain?.S.今のねらい ? `　今のねらい：${brain.S.今のねらい}` : ""))); if (!R.length) b.append(el("small", "", "知る・支援・正すのどれをねらい、どうだったかを振り返ります。")); R.slice(-3).reverse().forEach(x => b.append(el("small", "", `${x.ねらい} ${"●".repeat(x.点)}${"○".repeat(2 - x.点)} ${x.訳}`)));
+  const c = head($("p4"), "④ AI自身の考え"), w = el("button", "web", "Webで調べる"); w.type = "button"; w.ariaPressed = String(canSearch && brain?.S.調べる !== false); w.disabled = !canSearch;
+  w.onclick = () => { brain.S.調べる = brain.S.調べる === false; saveMind(); show(); }; c.append(w);
+  c.append(el("small", "", canSearch ? "話題ごとに、会話とは別の時間で考え続けます。検索に出すのは一般的な問いだけで、あなたの発言や事情は出しません。" : "この画面ではWebを調べられないため、考えるだけにします。"));
+  const T = brain ? [t, ...brain.S.話題.filter(x => x !== t).reverse()].filter(Boolean) : [];
+  if (!T.length) c.append(el("p", "", "話題ができると、あなたの望みを見ずに考えを作ります。"));
+  T.forEach((t, i) => { const d = i ? el("details") : el("div", "top"), v = t.考え, on = brain.running(t); if (i) d.append(el("summary", "", t.問い + (on ? "（考え中）" : "")));
+    if (on) d.append(el("p", "on", on + "…")); if (v) d.append(el("p", "big", v.考え), el("p", "", "決め手：" + v.決め手), el("small", "", `確かさ ${v.確かさ}${v.効いた核 && v.効いた核 !== "なし" ? ` ／ 核「${v.効いた核}」` : ""}`), el("small", "", "変わる条件：" + v.変わる条件)); else if (!on) d.append(el("p", "", "まだ考えていません。"));
+    const H = t.履歴 || []; if (H.length > 1) { d.append(el("h3", "", "考えの移り変わり")); for (const x of H) d.append(el("small", "", x.考え + (x.きっかけ ? ` ← ${x.きっかけ}` : "") + (x.言った ? "（あなたに言った）" : ""))); }
+    for (const x of t.調べ || []) { d.append(el("h3", "", "調べた問い：" + x.問い)); for (const y of x.要点) { const p = el("p", "note", `［${y.側}］${y.文} `), k = el("a", "", new URL(y.出典).hostname.replace(/^www\./, "")); k.href = y.出典; k.target = "_blank"; k.rel = "noopener noreferrer"; p.append(k); d.append(p); } if (!x.要点.length) d.append(el("small", "", "出典の確かな答えが見つからず、使いませんでした。")); if (x.要点.length && x.見た) d.append(el("small", "", x.話した ? "→ あなたに話した" : x.条件 ? `→ 言わずに持っている（${x.訳}）。出す条件：${x.条件}` : "→ 届いた。話すかどうかは、まだ決めていない")); if (x.分かっていないこと) d.append(el("small", "", "分かっていないこと：" + x.分かっていないこと)); }
+    const held = t.伏せた || []; if (held.length) d.append(el("h3", "", "④に見せなかったこと"), el("small", "", held.join(" ／ "))); c.append(d); });
 }
 
 // ── 間合い ──
 const WAIT = 700;
 const typing = () => $("box").value.trim() && Date.now() - typedAt < 5000;   // 書きかけで5秒止まったら、聞いているだけとみなす
-async function ask(p, signal) { const r = await sample(p, { model: MODEL, modelTier: "quick", effort: "low", cache: false, signal }); lastModel = r.modelApplied || r.modelTierApplied; return r.text; }
-const SAY = { "③": "あなたの考えを推しはかっている", "④": "自分の考えをまとめている", "⑤": "言葉を選んでいる" };
+async function ask(p, { signal, onText } = {}) { const r = await sample(p, { model: MODEL, modelTier: "quick", effort: "low", cache: false, signal, ...(onText ? { onText: x => onText(x.text) } : {}) }); lastModel = r.modelApplied || r.modelTierApplied; return r.text; }
+async function search(p, { signal } = {}) { const r = await sample(p, { model: MODEL, modelTier: "quick", effort: "low", cache: false, webSearch: true, signal }); return { text: r.text, sources: r.sources || [] }; }
 const ERR = { not_granted: "Claudeの利用が許可されていないため、話せません。", sampling_disabled: "このアカウントではClaudeを使えません。", rate_limited: "使いすぎの制限に当たりました。少し待って、もう一度送ってください。", session_expired: "ログインし直してください。" };
 
 function heard() {               // 相手が話した：考えかけも、言いかけもやめる
-  clearTimeout(idleT); clearTimeout(waitT); turn++; ctl?.abort(); $("st").textContent = "";
+  clearTimeout(idleT); clearTimeout(waitT); turn++; chimed = 0; if (composing) ctl?.abort(); $("st").textContent = "";   // 話し始めたあとは止めない。同じ出力の後半に、裏への指示が続いているため
   waitT = setTimeout(respond, WAIT);
 }
 async function respond() {
   const me = turn; while (typing()) { await sleep(300); if (me !== turn) return; }
-  ctl = new AbortController(); composing = true; let r;
+  ctl = new AbortController(); composing = true; $("st").textContent = "言葉を選んでいる…"; const now = ms.slice(); let talk = null, r;
   try {
-    r = await Mind.think(ask, ms, mind, { signal: ctl.signal, on: (s, m) => { if (me !== turn) return; show(s, m || undefined); if (SAY[s]) $("st").textContent = SAY[s] + "…"; } });
-  } catch (e) { if (me !== turn || e?.code === "cancelled") return; console.error(e); composing = false; show(); $("st").textContent = ERR[e?.code] || "うまく考えられませんでした。もう一度話しかけてください。"; return; }
-  if (me !== turn) return; composing = false; mind = r.mind; saveMind(); show();
-  r.view.then(() => { if (me === turn) { saveMind(); show(); } }).catch(() => {});
-  const m = await speak(r.say, me, { trace: { ...mind, モデル: lastModel } });
-  if (m && !m.trace.考え) r.view.then(() => { m.trace.考え = r.mind.考え; saveMsg(m); }).catch(() => {});
-  if (me === turn) idle(me);
+    r = await brain.reply(now, { signal: ctl.signal, onSay: say => { if (me !== turn) return; composing = false; talk = speak(say, me, { trace: trace() }); } });
+  } catch (e) { if (me !== turn || e?.code === "cancelled") return; console.error(e); composing = false; $("st").textContent = ERR[e?.code] || "うまく考えられませんでした。もう一度話しかけてください。"; return; }
+  if (await talk) r.commit();
+  if (me === turn) { cue = r.cue; idle(me); }
 }
+const trace = () => { const t = brain.cur(); return t ? JSON.parse(JSON.stringify({ 話題: t.問い, 仮説: t.仮説, 門: t.門, 考え: t.考え, 履歴: t.履歴, 裏: brain.running(t), モデル: lastModel })) : {}; };
 async function speak(say, me, more) {   // 一息ずつ話す。書き始めたら黙り、送られたら残りを捨てる
   speaking = true; let said;
   for (let i = 0; i < say.length; i++) {
@@ -134,9 +154,17 @@ async function speak(say, me, more) {   // 一息ずつ話す。書き始めた�
   }
   speaking = false; $("st").textContent = ""; return said;
 }
-function idle(me) {               // 間が空いたら、一度だけ自分から話す。新しくは考えず、用意してあった一言を使う
-  const t = mind?.発話?.間が空いたら; clearTimeout(idleT); if (!t || $("self").ariaPressed !== "true") return;
-  idleT = setTimeout(() => { if (me !== turn) return; if ($("box").value.trim() || document.hidden) return idle(me); mind.発話.間が空いたら = ""; speak([t], me, { 自分から: true }); }, 40000);
+// 間が空いたら。裏から届いたものがあれば、話しかけるかどうかをUI役が決める。なければ40秒で用意の一言
+function idle(me, since = Date.now()) {
+  clearTimeout(idleT); if ($("self").ariaPressed !== "true") return;
+  idleT = setTimeout(async () => {
+    if (me !== turn) return; const quiet = Date.now() - Math.max(since, typedAt);
+    if (speaking || document.hidden || $("box").value.trim()) return idle(me, Math.max(since, typedAt));
+    const p = quiet > 6000 && chimed < 2 && brain.pending();
+    if (p) { try { const c = await brain.chime(ms.slice(), p); if (me !== turn || $("box").value.trim()) return me === turn && idle(me); if (c.say.length) { chimed++; cue = ""; if (await speak(c.say, me, { 自分から: true, 出典: c.出典, trace: { 種: p.種, 理由: c.理由, ...trace() } })) c.commit(); } } catch (e) { console.error(e); return; } return me === turn && idle(me); }
+    if (quiet > 40000 && cue && !chimed) { const t = cue; cue = ""; chimed++; await speak([t], me, { 自分から: true }); }
+    if (me === turn && quiet < 600000) idle(me, since);
+  }, 1500);
 }
 
 // ── 操作 ──
@@ -153,9 +181,12 @@ function peek(on) { $("peek").ariaPressed = String(on); $("main").classList.togg
 peek(wide.matches);
 $("self").onclick = () => { const on = $("self").ariaPressed !== "true"; $("self").ariaPressed = String(on); on ? idle(turn) : clearTimeout(idleT); };
 $("reset").onclick = () => $("dlg").showModal(); $("no").onclick = () => $("dlg").close();
-$("yes").onclick = async () => { $("dlg").close(); turn++; ctl?.abort(); clearTimeout(waitT); clearTimeout(idleT); const old = ms; ms = []; mind = null; marks = {}; drawnDay = ""; $("log").replaceChildren(); $("st").textContent = ""; show(); opener();
+$("yes").onclick = async () => { $("dlg").close(); turn++; ctl?.abort(); clearTimeout(saveT); wake(null); clearTimeout(waitT); clearTimeout(idleT); const old = ms; ms = []; marks = {}; drawnDay = ""; $("log").replaceChildren(); $("st").textContent = ""; show(); opener();
   try { await Promise.all(Object.values(q)); if (stateDoc) await stateDoc.delete(); if (col) for (;;) { const s = await col.limit(100).get(); if (!s.docs.length) break; for (const d of s.docs) await col.doc(d.id).delete(); } } catch (e) { console.error(e, old.length); $("st").textContent = "一部を消せませんでした。もう一度「消す」を押してください。"; } };
 function opener() { for (const x of Mind.OPEN) { const r = el("div", "row"); r.append(el("div", "m ai", x)); $("log").append(r); } }
+
+// 頭の中を起こす。考える側は、このあと会話とは別に回り続ける
+function wake(state) { brain?.stop(); const ok = canSearch; const b = Mind.create({ ask, search: ok ? search : null, log: () => ms, state, on: () => { if (b !== brain) return; show(); saveMind(); } }); brain = b; }
 
 // ── 始まり ──
 show(); $("st").textContent = "前の会話を探している…"; $("send").disabled = true;
@@ -163,14 +194,14 @@ const hot = window.claude?.hot; hot?.snapshot?.(() => ({ d: $("box").value })); 
 const use = n => window.claude?.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
 const limit = (p, t) => Promise.race([p, sleep(t).then(() => { throw new Error("timeout"); })]);
 const boot = async () => {
-  const S = use("sample"); let ok = false;
+  const S = use("sample"); let ok = false, keep = null;
   try { const [db, user] = await limit(Promise.all([use("db"), use("user")]), 15000); const id = user && await limit(user.id(), 10000);
     if (db && id) { const c = db.collection(`data/users/${id}/lists/talk`), sd = db.doc(`data/users/${id}/state`);
       const [a, b] = await limit(Promise.all([c.orderBy("at", "desc").limit(100).get(), sd.get()]), 12000);
-      ms = a.docs.map(d => ({ ...d.data() })).reverse(); if (b.exists) { const x = JSON.parse(JSON.stringify(b.data())); mind = x.mind || null; marks = x.marks || {}; } col = c; stateDoc = sd; lastAt = ms.at(-1)?.at || 0; ok = true; }
+      ms = a.docs.map(d => ({ ...d.data() })).reverse(); if (b.exists) { const x = JSON.parse(JSON.stringify(b.data())); keep = x.mind || null; marks = x.marks || {}; } col = c; stateDoc = sd; lastAt = ms.at(-1)?.at || 0; ok = true; }
   } catch (e) { console.error(e); }
-  ms.length ? ms.forEach(draw) : opener(); show(); loaded = true; $("st").textContent = ok ? "" : "保存が使えないため、閉じると会話は消えます。";
-  sample = await S; if (!sample) { $("st").textContent = "この画面ではClaudeを呼べません。claude.aiにログインして開いてください。"; return; } $("send").disabled = false;
+  wake(keep); ms.length ? ms.forEach(draw) : opener(); show(); loaded = true; $("st").textContent = ok ? "" : "保存が使えないため、閉じると会話は消えます。";
+  sample = await S; if (!sample) { $("st").textContent = "この画面ではClaudeを呼べません。claude.aiにログインして開いてください。"; return; } try { canSearch = !!(await sample.limits()).webSearch; } catch {} wake(keep); show(); $("send").disabled = false;
 };
 boot();
 </script></body></html>
