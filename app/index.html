@@ -105,6 +105,8 @@ function show() {
     a.append(el("small", "", "話題：" + t.問い));
     for (const h of t.仮説 || []) { const d = el("div", "h"); d.append(el("b", "", h.主張.replace(/^相手(?=[はのが])/, "あなた"))); const l = el("div", "lv"), i = el("i"); i.style.width = (LV[h.確信] || 20) + "%"; l.append(i); d.append(l, el("small", "", `確信 ${h.確信} ／ ${h.出どころ}${h.根拠 ? ` ／ 「${h.根拠}」` : ""}`));
       for (const x of ["合ってる", "違う"]) { const b = el("button", "", x); b.ariaPressed = String(marks[h.主張]?.印 === x); b.onclick = () => { if (marks[h.主張]?.印 === x) delete marks[h.主張]; else marks[h.主張] = { 印: x, 確信: h.確信, 出どころ: h.出どころ, 時刻: Date.now() }; saveMind(); show(); }; d.append(b); } a.append(d); }
+    if (t.してほしい) a.append(el("p", "", "今してほしいこと（推測）：" + t.してほしい));
+    if (t.感じ方?.length) { a.append(el("small", "", "こう言われたら、あなたはこう思う（推測。反応を見て直します）")); for (const x of t.感じ方) a.append(el("p", "", `${x.言われること} → 「${x.心の声}」`)); }
     if (t.関係) a.append(el("p", "", "分かれ方：" + t.関係)); if (t.目的) a.append(el("p", "", `目指していること：${t.目的.文}（${t.目的.出どころ}）`)); if (t.次) a.append(el("p", "", "次に確かめたい：" + t.次));
     a.append(el("small", "", "「合ってる・違う」は記録するだけで、AIには伝わりません。"));
   }
