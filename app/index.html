@@ -113,7 +113,7 @@ function show() {
   const R = brain?.S.振り返り || []; b.append(el("h3", "", "⑮ AIの目的" + (brain?.S.今のねらい ? `　今のねらい：${brain.S.今のねらい}` : ""))); if (!R.length) b.append(el("small", "", "知る・支援・正すのどれをねらい、どうだったかを振り返ります。")); R.slice(-3).reverse().forEach(x => b.append(el("small", "", `${x.ねらい} ${"●".repeat(x.点)}${"○".repeat(2 - x.点)} ${x.訳}`)));
   const c = head($("p4"), "④ AI自身の考え"), w = el("button", "web", "Webで調べる"); w.type = "button"; w.ariaPressed = String(canSearch && brain?.S.調べる !== false); w.disabled = !canSearch;
   w.onclick = () => { brain.S.調べる = brain.S.調べる === false; saveMind(); show(); }; c.append(w);
-  c.append(el("small", "", canSearch ? "話題ごとに、会話とは別の時間で考え続けます。検索に出すのは一般的な問いだけで、あなたの発言や事情は出しません。" : "この画面ではWebを調べられないため、考えるだけにします。"));
+  c.append(el("small", "", canSearch ? "話題ごとに、会話とは別の時間で考え続けます。検索には一般的な問いを出すようAIに考えさせていますが、事情が混ざることもあります。出した問いは下に残ります。" : "この画面ではWebを調べられないため、考えるだけにします。"));
   const T = brain ? [t, ...brain.S.話題.filter(x => x !== t).reverse()].filter(Boolean) : [];
   if (!T.length) c.append(el("p", "", "話題ができると、あなたの望みを見ずに考えを作ります。"));
   T.forEach((t, i) => { const d = i ? el("details") : el("div", "top"), v = t.考え, on = brain.running(t); if (i) d.append(el("summary", "", t.問い + (on ? "（考え中）" : "")));
@@ -160,7 +160,7 @@ function idle(me, since = Date.now()) {
   idleT = setTimeout(async () => {
     if (me !== turn) return; const quiet = Date.now() - Math.max(since, typedAt);
     if (speaking || document.hidden || $("box").value.trim()) return idle(me, Math.max(since, typedAt));
-    const w = quiet > 6000 && brain.pending(), p = w && (!chimed || w.必ず && chimed < 2) && w;   // 返事がないまま重ねない
+    const p = quiet > 6000 && chimed < 2 && brain.pending();
     if (p) { try { const c = await brain.chime(ms.slice(), p); if (me !== turn || $("box").value.trim()) return me === turn && idle(me); if (c.say.length) { chimed++; cue = ""; if (await speak(c.say, me, { 自分から: true, 出典: c.出典, trace: { 種: p.種, 理由: c.理由, ...trace() } })) c.commit(); } } catch (e) { console.error(e); return; } return me === turn && idle(me); }
     if (quiet > 40000 && cue && !chimed) { const t = cue; cue = ""; chimed++; await speak([t], me, { 自分から: true }); }
     if (me === turn && quiet < 600000) idle(me, since);
