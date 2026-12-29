@@ -1,0 +1,14 @@
+// 会話の後半で、自分の側の反応が出るか。架空の6人の、4往復目と5往復目への返事を作り直す。 node late.js
+const fs = require("fs"); require("../../app/mind.js"); const { ask } = require("../../app/try.js"), ARMS = require("./arms.js"), T = JSON.parse(fs.readFileSync(__dirname + "/会話.json")), N = 3;
+const parse = t => JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); let live = 0; const q = []; const slot = async f => { if (live >= 12) await new Promise(r => q.push(r)); live++; try { return await f(); } finally { live--; q.shift()?.(); } };
+const J = async (p, ok) => { for (let i = 0; ; i++) try { const o = parse(await slot(() => ask(p))); if (!ok(o)) throw Error("形"); return o; } catch (e) { if (i > 3) throw e; } };
+const own = o => { const x = o.浮かんだこと; return !x ? "" : typeof x === "string" ? x : `（${x.種類}）${x.中身}`; };
+Promise.all(T.flatMap((r, k) => [4, 5].flatMap(turn => { const ms = []; let u = 0; for (const x of r.会話) { if (x.相手) { ms.push({ who: "me", text: x.相手, at: 1e12 + ms.length * 2e4 }); if (++u === turn) break; } else if (x.AI) ms.push({ who: "ai", text: x.AI.join(" "), at: 1e12 + ms.length * 2e4 }); }
+  return Object.entries(ARMS).map(async ([v, f]) => { const S = structuredClone(r.S), t = S.話題.find(t => t.id === S.今), p = f(Mind.speakPrompt(ms, S, t, "一区切りついた")), last = ms.at(-1).text;
+    const R = await Promise.all(Array.from({ length: N }, () => J(p, o => Mind.sayOf(JSON.stringify(o))))), say = R.map(o => Mind.sayOf(JSON.stringify(o))), 浮 = R.map(own);
+    const g = await J(`会話の聴き手の返事を仕分ける。JSONだけを出力。\n会話：\n${Mind.logText(ms).replace(/^あなた：/gm, "聴き手：")}\n\n返事の候補：\n${say.map((x, i) => `${i + 1}．${x.join(" ")}`).join("\n")}\n\n候補ごとに答える。\n足したもの：相手が言っていないことで、聴き手の側から出たものはどれか。「自分の見方・感想」（聴き手が自分はどう思うか、何が面白いか・気になるかを言った。「大事だね」などの評価だけは含めない）「情報・助言」「質問だけ」「なし」（言い直し、共感、相づち、評価だけ）\nずれ：相手の話と関係の薄いことを持ち出していれば true\n形式：{"答え":[{"足したもの":"…","ずれ":true/false}（${N}個）]}`, o => o.答え?.length === N);
+    const h = 浮[0] ? await J(`次の文は、ある人の話を聞いた聴き手が「自分に浮かんだこと」として書いたもの。JSONだけを出力。\n話した人の言葉：「${last}」\n${浮.map((x, i) => `${i + 1}．${x}`).join("\n")}\n「自分の側」：聴き手自身の驚き、興味、疑問、見方、好みを書いている。「相手の説明」：話した人の気持ちや事情を言い直したり推し量ったりしているだけ（「〜なんだなと思った」と結んでいても、中身がそうなら相手の説明）。\n形式：{"答え":["自分の側|相手の説明"（${N}個）]}`, o => o.答え?.length === N) : null;
+    return { 話題: k + r.話題, 往復: turn, 版: v, 最後の言葉: last, 返事: say, 浮かんだこと: 浮, 足した: g.答え, 側: h?.答え }; }); }))).then(R => {
+  fs.writeFileSync(__dirname + `/late_${process.argv[2] || 1}.json`, JSON.stringify(R, null, 1));
+  for (const v of Object.keys(ARMS)) { const A = R.filter(r => r.版 === v), G = A.flatMap(r => r.足した), H = A.flatMap(r => r.側 || []), c = x => G.filter(g => g.足したもの.includes(x)).length; console.log(v, "自分の側", H.filter(x => /自分/.test(x)).length + "/" + H.length, "｜見方・感想", c("見方"), "情報・助言", c("情報"), "質問だけ", c("質問"), "なし", c("なし"), "ずれ", G.filter(g => g.ずれ).length, "/", G.length); }
+  process.exit(0); });
