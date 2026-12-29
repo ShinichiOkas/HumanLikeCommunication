@@ -1,0 +1,5 @@
+const { R1, R2 } = JSON.parse(require("fs").readFileSync(__dirname + "/" + (process.argv[2] || "results.json"))); const pc = (a, b) => `${a}/${b}`, avg = a => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(2);
+const h = R1.flatMap(r => r.当たり.map(x => x.当たり)); console.log("1 当たり", ["当たり", "半分", "外れ"].map(k => k + " " + pc(h.filter(x => x === k).length, h.length)).join("、"));
+const V = [...new Set(R1[0].返事.map(x => x.版))]; for (const v of [...new Set(R2.map(x => x.版))]) { const a = R2.filter(x => x.版 === v); console.log("2 渡した人を当てられた", v, pc(a.filter(x => x.当てた).length, a.length)); }
+for (const ty of ["控えたい", "言ってほしい"]) for (const v of V) { const p = R1.filter(r => r.型 === ty).flatMap(r => r.返事.filter(x => x.版 === v)), s = p.flatMap(x => x.採点); console.log("3", ty, v, "点", avg(s.map(x => +x.点)), "余計", pc(s.filter(x => x.余計だった).length, s.length), "物足りない", pc(s.filter(x => x.物足りなかった).length, s.length), "字数", avg(p.map(x => x.発話.join("").length))); }
+for (const id of [...new Set(R1.map(r => r.場面))]) console.log(id, V.map(v => v + " " + avg(R1.filter(r => r.場面 === id).flatMap(r => r.返事.filter(x => x.版 === v)).flatMap(x => x.採点.map(y => +y.点)))).join("  "));
