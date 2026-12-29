@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 2625" width="1480" height="2625" role="img" aria-labelledby="ti de" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic',Meiryo,sans-serif">
-<title id="ti">相手を理解し自分の考えを持つ仕組み 仮説構造 v0.10</title><desc id="de">相手の発話から考えを推定し、相手の立場とは独立に自分の考えを作り、確信が高い推定があるときに意見を少しずつ出す循環の図。</desc><defs>
+<title id="ti">相手を理解し自分の考えを持つ仕組み 仮説構造 v0.11</title><desc id="de">相手の発話から考えを推定し、相手の立場とは独立に自分の考えを作り、確信が高い推定があるときに意見を少しずつ出す循環の図。</desc><defs>
 <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F56A8"/></marker>
 <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C4551A"/></marker>
 </defs>
 <rect width="1480" height="2625" fill="#FAFAF8"/>
 <text x="40" y="50" font-size="26" fill="#22262B" font-weight="700" text-anchor="start">相手を理解し、自分の考えを持つ仕組みの仮説</text>
-<text x="40" y="78" font-size="15" fill="#5B636D" font-weight="400" text-anchor="start">v0.10 ／ 2026-12-29 ／ 人との会話は3回だけ。⑥は③に統合したため欠番</text>
+<text x="40" y="78" font-size="15" fill="#5B636D" font-weight="400" text-anchor="start">v0.11 ／ 2026-12-29 ／ 人との会話は3回だけ。⑥は③に統合したため欠番</text>
 <rect x="880" y="32" width="18" height="18" rx="4" fill="#1F56A8"/>
 <text x="906" y="47" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="start">もとの仮説・ご指摘</text>
 <rect x="1068" y="32" width="18" height="18" rx="4" fill="#C4551A"/>
 <text x="1094" y="47" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">調査を受けて足した部分</text>
 <rect x="1290" y="31" width="42" height="20" rx="10" fill="#1D7A4C"/>
 <text x="1311" y="46" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
-<text x="1340" y="47" font-size="15" fill="#1D7A4C" font-weight="700" text-anchor="start">v0.9 からの変更</text>
+<text x="1340" y="47" font-size="15" fill="#1D7A4C" font-weight="700" text-anchor="start">v0.10 からの変更</text>
 <rect x="40" y="110" width="280" height="630" rx="14" fill="#F0F1F3" stroke="#C9CDD3" stroke-width="1.5"/>
 <text x="180" y="140" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">相手</text>
 <text x="490" y="140" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">二人の間（会話）</text>
@@ -62,9 +62,11 @@
 <text x="1122" y="265" font-size="14" fill="#5B636D" font-weight="400" text-anchor="middle">弱い</text>
 <text x="990" y="308" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="middle">「分かり合えた」は、確信が高い仮説がある状態</text>
 <line x1="797" y1="322" x2="1183" y2="322" stroke="#D5DBE4"/>
-<text x="797" y="348" font-size="14" fill="#C4551A" font-weight="700" text-anchor="start">それぞれに記録するもの</text>
-<text x="797" y="370" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">根拠となる発話 ／ 当てはまる範囲 ／ 状態（⑧）</text>
-<text x="797" y="392" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">出どころ：本人が言った（発話と照合）・同意だけ・推測</text>
+<text x="797" y="344" font-size="14" fill="#C4551A" font-weight="400" text-anchor="start">記録：根拠の発話、範囲、状態（⑧）、出どころ</text>
+<text x="797" y="369" font-size="15" fill="#22262B" font-weight="700" text-anchor="start">今、何をしてほしいか。何を言われるとどう感じるか</text>
+<text x="797" y="393" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">反応が違えば書き直す。話すことは、ここから生まれる</text>
+<rect x="1155" y="155" width="42" height="20" rx="10" fill="#1D7A4C"/>
+<text x="1176" y="170" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
 <rect x="1268" y="215" width="150" height="130" rx="10" fill="#fff" stroke="#1F56A8" stroke-width="2"/>
 <circle cx="1268" cy="215" r="13" fill="#1F56A8"/>
 <text x="1268" y="220" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">7</text>
@@ -173,8 +175,6 @@
 <path d="M1286 985H1165" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
 <text x="1222" y="1010" font-size="13" fill="#1F56A8" font-weight="700" text-anchor="middle">個人の事情</text>
 <rect x="66" y="1050" width="224" height="104" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="2"/>
-<rect x="180" y="1040" width="42" height="20" rx="10" fill="#1D7A4C"/>
-<text x="201" y="1055" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
 <text x="178" y="1080" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">話題を移る</text>
 <text x="178" y="1106" font-size="13" fill="#C4551A" font-weight="700" text-anchor="middle">話が移れば、新しい話をする</text>
 <text x="178" y="1128" font-size="13" fill="#C4551A" font-weight="700" text-anchor="middle">戻れば、前の続きから話す</text>
@@ -218,7 +218,7 @@
 <g transform="translate(0 660)">
 <rect x="40" y="765" width="1400" height="230" rx="14" fill="#fff" stroke="#C9CDD3" stroke-width="1.5"/>
 <text x="66" y="800" font-size="18" fill="#22262B" font-weight="700" text-anchor="start">ここまでの試験で分かったこと</text>
-<text x="398" y="800" font-size="14" fill="#1D7A4C" font-weight="700" text-anchor="start">人との会話3回目：話題の切り替えについていけなかった → 直した。話しすぎは、まだ残る</text>
+<text x="398" y="800" font-size="14" fill="#1D7A4C" font-weight="700" text-anchor="start">感じ方を持たせる試験（架空の会話）：規則が相手より勝っていた → 規則を道具に下げると、余計な一言が減った</text>
 <rect x="60" y="822" width="264" height="152" rx="10" fill="#F7F9FC" stroke="#1F56A8" stroke-width="1.4"/>
 <circle cx="84" cy="844" r="13" fill="#1F56A8"/>
 <text x="84" y="849" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
@@ -230,9 +230,11 @@
 <circle cx="358" cy="844" r="13" fill="#1F56A8"/>
 <text x="358" y="849" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">5</text>
 <text x="378" y="850" font-size="16" fill="#22262B" font-weight="700" text-anchor="start">傾聴の技法</text>
-<text x="348" y="884" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">分かってもらえた感じは上がる。</text>
-<text x="348" y="906" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">本心を当てる力は上がらない</text>
-<text x="348" y="950" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 残す・改良が必要</text>
+<text x="348" y="884" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">規則にすると、相手を見なくなる。</text>
+<text x="348" y="906" font-size="14" fill="#22262B" font-weight="400" text-anchor="start">合えば使う道具にすると改善</text>
+<text x="348" y="950" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">→ 道具にする・要確認</text>
+<rect x="546" y="812" width="42" height="20" rx="10" fill="#1D7A4C"/>
+<text x="567" y="827" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
 <rect x="608" y="822" width="264" height="152" rx="10" fill="#F7F9FC" stroke="#1F56A8" stroke-width="1.4"/>
 <circle cx="632" cy="844" r="13" fill="#1F56A8"/>
 <text x="632" y="849" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text>
