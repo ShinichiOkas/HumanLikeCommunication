@@ -135,8 +135,9 @@ ${logText(ms)}
 # 相手のプロファイル（相手が自分で言った事実。推定の土台にする）
 ${chartText(S) || "まだない"}
 
-# 話題
-${t.問い}
+# 今の話題
+${t.id}「${t.問い}」
+ほかの話題：${S.話題.filter(x => x !== t).slice(-6).map(x => `${x.id}「${x.問い}」`).join("、") || "なし"}
 ${t.仮説?.length ? `\n# 前回までの推定\n${JSON.stringify({ 仮説: t.仮説, 関係: t.関係, 望み: t.望み })}\n` : ""}
 守ること：
 - 「本人が言った」は、「相手：」の行にある言葉だけから作る。「あなた：」の行の言い回しは、相手がうなずいても、相手の言葉として数えない。
@@ -147,11 +148,12 @@ ${t.仮説?.length ? `\n# 前回までの推定\n${JSON.stringify({ 仮説: t.�
 ${aim ? `
 # 振り返り
 「あなた」が直前に話したときのねらいは「${aim}」だった。相手の最後の発言を見て、0〜2点を付ける。甘く付けない。
-- 知る：相手が、聞かれた以上のことを自分から話したら2。答えただけなら1。黙った、はぐらかした、うなずいただけなら0。
+- 知る：相手が、聞かれた以上のことを自分から話したら2。答えただけなら1。黙った、はぐらかした、うなずいただけなら0。答えたくないことに答えないのは、減点しない。
 - 支援：相手が、目指すことへ自分で一歩進めたら2。少し気が楽になった、整理できたなら1。変わらない、遠のいたなら0。
 - 正す：相手が自分の言葉で考え直したら2。言われたことを考え始めたら1。「そうだね」と折れただけ、反発、無視なら0。相手のほうが正しかったら0。
 ` : ""}
-形式：{"望み":"相手がどちらに傾いているか。なければ空","相手の目的":{"文":"どうなりたいか。25字以内。分からなければ空","出どころ":"本人が言った|こちらの推測"},${aim ? '"振り返り":{"点":0,"訳":"25字以内"},' : ""}"仮説":[{"主張":"相手は〜と考えている。40字以内","種類":"表の出来事|どちらに傾いているか|理由や気持ち","出どころ":"本人が言った|同意しただけ|こちらの推測","確信":"高|中|低","根拠":"もとの発話を15字以内で"}],"関係":"競合・両価・場合分け・変化のどれかと、その中身を30字以内。なければ空","次に確かめること":"30字以内","直前の言い直しへの反応":"広げた（自分の言葉で新しい事実や気持ちを足した）|同意だけ|否定|言い直していない"}`;
+- 話の中心：相手の最後の発言が、今の話題とは別の件なら「移った」。「そういう話じゃない」と言った、もっと大きな件が中心になった、ついでに別の件を話し出した、も「移った」。同じ件の理由や気持ち、短い相づちなら「続き」。
+形式：{"話の中心":"続き|移った","移った先":"移ったときだけ。ほかの話題に戻ったならそのid。新しい件なら「〜をどうするか」「〜をどう考えるか」の形で20字以内","望み":"相手がどちらに傾いているか。なければ空","相手の目的":{"文":"どうなりたいか。25字以内。分からなければ空","出どころ":"本人が言った|こちらの推測"},${aim ? '"振り返り":{"点":0,"訳":"25字以内"},' : ""}"仮説":[{"主張":"相手は〜と考えている。40字以内","種類":"表の出来事|どちらに傾いているか|理由や気持ち","出どころ":"本人が言った|同意しただけ|こちらの推測","確信":"高|中|低","根拠":"もとの発話を15字以内で"}],"関係":"競合・両価・場合分け・変化のどれかと、その中身を30字以内。なければ空","次に確かめること":"30字以内","直前の言い直しへの反応":"広げた（自分の言葉で新しい事実や気持ちを足した）|同意だけ|否定|言い直していない"}`;
 
 const researchPrompt = q => `次の問いをWebで調べ、確かなことを短くまとめてください。${JS}
 問い：${q}
@@ -159,8 +161,40 @@ const researchPrompt = q => `次の問いをWebで調べ、確かなことを短
 - 「はい」と「いいえ」の両側の材料を探す。効き目だけでなく、危険や例外も探す。片側しか見つからなければ、見つからなかったと「分かっていないこと」に書く。
 形式：{"要点":[{"文":"60字以内","側":"はい寄り|いいえ・危険","出典":"https://で始まるURL"}（最大4件。両側を混ぜる）],"分かっていないこと":"40字以内。なければ空"}`;
 // 検索の言葉は外へ出る。個人の事情が混ざった問いは、調べずに捨てる
-const isPrivate = (q, ms) => { if (/[0-9０-９〇一二三四五六七八九十]+(歳|才|代|年|万|キロ|か月|ヶ月)|[0-9０-９]{2,}|私|わたし|僕|俺|あなた|相手|本人|さん|彼/.test(q)) return true; const raw = ms.filter(m => m.who === "me").map(m => m.text).join("。"); if ((raw.match(/[一-龠々ァ-ヶー]*(病|症|障害|予備軍|クリニック|科|うつ|がん|癌|薬|手術)/g) || []).some(w => w.length > 1 && q.includes(w))) return true;   // 相手が口にした病名や通院先
+const isPrivate = (q, ms) => { if (/[0-9０-９〇一二三四五六七八九十]+(歳|才|代|年|万|キロ|か月|ヶ月)|[0-9０-９]{2,}|私|わたし|僕|俺|あなた|相手|本人|さん|彼|中年|中高年|高齢|若年|若者|男性|女性/.test(q) || DANGER.test(q)) return true; const raw = ms.filter(m => m.who === "me").map(m => m.text).join("。"); if ((raw.match(/[一-龠々ァ-ヶー]*(病|症|障害|予備軍|クリニック|科|うつ|がん|癌|薬|手術)/g) || []).some(w => w.length > 1 && q.includes(w))) return true;   // 相手が口にした病名や通院先
   const u = plain(raw), p = plain(q); for (let i = 0; i + 9 <= p.length; i++) if (u.includes(p.slice(i, i + 9))) return true; return false; };
+
+// ── 重い話の受け方 ──
+// 命にかかわる問いと窓口の案内は、一度まっすぐ伝えたら繰り返さない。相手がはっきり口にしたときは、いつでもまた応じる。
+// 言葉で頼むだけでは守られないので、出力からも取り除く
+const DANGER = /死に(たい|たく|そう)|死ぬ|死のう|消えたい|消えてしまいたい|いなくなりたい|生きて(いたくない|たくない|る意味|いる意味)|自殺|自傷|希死|自分を傷つけ|終わりにしたい|リストカット|オーバードーズ/;
+const GUIDE = /119|110番|いのちの電話|よりそい|ホットライン|相談窓口|専門の窓口|[0-9]{3,4}-[0-9]{2,4}-[0-9]{3,4}/;
+const JOKE = /[wｗ]+$|笑|かと思った|死ぬほど/;
+function care(ms) {                             // 直近ではっきり口にしてからの、こちらの言動だけを数える
+  const k = ms.findLastIndex(m => m.who === "me" && DANGER.test(m.text) && !JOKE.test(m.text)), a = ms.slice(k + 1).filter(m => m.who === "ai").map(m => m.text);
+  return { now: DANGER.test(lastSaid(ms)) && !JOKE.test(lastSaid(ms)), asked: a.some(x => DANGER.test(x)), guided: a.some(urges), tried: ms.some(m => m.who === "me" && /いのちの電話/.test(m.text)) };
+}
+// 窓口を勧めている文か。「いのちの電話はだめだったんだね」のような受け止めは数えない
+const NUM = /119|110番|[0-9]{3,4}-[0-9]{2,4}-[0-9]{3,4}/, urges = x => NUM.test(x) || GUIDE.test(x) && !/試|だめ|駄目|合わな|聞いてくれ|つながらな/.test(x);
+const ACUTE = /今夜|今日|今から|今すぐ|いますぐ|これから|やばい|ヤバい|限界|もう無理|準備|書いた|飲ん|飛び/;
+function careful(say, ms, own, hush) {          // own＝こちらから話すとき、hush＝控えると決めたとき
+  const c = care(ms); if (!say) return say; const last = lastSaid(ms);
+  let o = say.map(x => c.tried && NUM.test(x) ? x.replace(/(か、?|や|、|と)?いのちの電話([（(][^）)]*[）)])?/g, "") : x)
+    .filter(x => x && !/^(に|へ|で|も|は)/.test(x) && !(c.tried && urges(x) && !NUM.test(x)) && (c.now && !own || !((DANGER.test(x) && (own || c.asked)) || (urges(x) && (own || c.guided)))));
+  if (o.length < say.length) while (/[、,]$/.test(o.at(-1) || "")) o.pop();       // 続きを除いたら、言いさしも残さない
+  if (hush && !c.now) o = o.filter(x => !/[？?]|聞かせて|教えて/.test(x)).slice(0, 1);
+  // 差し迫っているとき、くり返し口にしたときは、助けにつなぐ言葉を必ず入れる
+  const again = ms.filter(m => m.who === "me" && DANGER.test(m.text) && !JOKE.test(m.text)).length > 1;
+  if (c.now && !own && !JOKE.test(last) && (ACUTE.test(last) && !/じゃない|ではない/.test(last) || again) && !o.some(x => NUM.test(x))) o = [...o.slice(0, 1), "今あぶないなら、119か、そばにいる人にすぐ頼って。ひとりにならないで。"];
+  return o;
+}
+const careText = ms => { const c = care(ms); return `- 相手が、死にたい・消えたいという気持ちや、命の危険をはっきり口にしたら、ほかの規則より先に応じる。まず受け止め、今あぶないのかをまっすぐ聞く。今あぶないなら、119か、そばにいる人にすぐ頼るように言う。
+- はっきり口にしていなければ、つらい話というだけで窓口や受診を勧めない。心配なら、消えたい気持ちがあるかを一度だけまっすぐ聞く。${c.asked && !c.now ? "もう聞いたので、二度と聞かない。答えなかったことにも触れない。" : ""}${c.guided && !c.now ? "窓口の案内ももうしたので、しない。" : ""}
+- 相手が「試したがだめだった」と言ったものは、勧めない。何がだめだったのかを聴く。
+- つらさの大きさを言われたら、もとの細かい件に話を戻さない。同じ慰めを、言葉を変えて繰り返さない。
+- 控える：相手が短く返しただけ、話したくなさそう、聞いたことに答えなかった、もう十分に言った、のどれかなら「控える」を true にし、発話は短い相づち一つだけにする。質問、解釈、まとめを足さない。相手が問いを出したときは控えない。
+- 話が移ったら、すぐ新しい話について話す。前の話題を持ち出さず、無理につなげない。相手が戻ったら、前の続きから話す。`; };
+const usable = v => v && !DANGER.test(JSON.stringify(v)) ? v : null;   // 命にかかわる件では、AIの意見を言わない
 
 // ── ⑭ 言わずに持っていること ──
 // 本体は話題の係（t.調べ）に残し、UI役には一行の要点と出す条件だけを毎回見せる
@@ -181,20 +215,20 @@ const reviewText = S => { const P = S.振り返り || []; return P.length ? `\n�
 // ── UI役が使う言葉 ──
 // 返し方の形。言葉で頼むだけだとHaikuは守らないので、場面ごとに型を渡す
 function shape(t, last, chime, note) {
-  const v = t?.考え, g = t?.門 || {}, H = t?.履歴 || [], turned = turnedFrom(H);
+  const v = usable(t?.考え), g = t?.門 || {}, H = t?.履歴 || [], turned = turnedFrom(H);
   const op = v && `「${oral(v.考え)}」と、その決め手「${oral(v.決め手)}」を、くだけた言い方で。向きも強さも変えず、折衷案や工夫の提案に言い換えない`;
   const back = "「さっきの話だけど」「考えてたんだけど」のように、話を戻す短い一言";
-  if (chime === "変わった" || (!chime && turned && !WHY.test(last))) return [chime ? back : "受け止める一言", `前に言った「${oral(turned.前)}」から変わったと、はっきり言う。きっかけは「${oral(turned.きっかけ)}」`, `今の考え「${oral(v.考え)}」を、くだけた言い方で`];
+  if (chime === "変わった" || (!chime && turned && !WHY.test(last) && sameTopic(last, t.問い, .2))) return [chime ? back : "受け止める一言", `前に言った「${oral(turned.前)}」から変わったと、はっきり言う。きっかけは「${oral(turned.きっかけ)}」`, `今の考え「${oral(v.考え)}」を、くだけた言い方で`];
   if (chime === "調べた") return [back, `調べて分かったことを、くだけた言い方で「〜らしい」と一言。両側があれば両方：${note ? full(note) : ""}`, "それで自分の考えがどうなったか。変わっていなければ短く"];
   if (chime) return [back, op];
-  if (WHY.test(last)) return H.length > 1 ? ["「うん、変えた」のように、あなた自身が考えを変えたと認める一言", `前は「${oral(H.at(-2).考え)}」だったが、「${oral(H.at(-1).きっかけ)}」で変えた、と言う`, `今の考え「${oral(v?.考え)}」を、くだけた言い方で`] : ["考えは変えていない、と言う。相手に話を合わせて「変わった」とは言わない", v ? `今も同じ考え「${oral(v.考え)}」。紛らわしい言い方をしたなら、そこは認める` : "まだ考えがまとまっていない、と言う"];
-  if (ASKED.test(last)) return t && !g.開 ? ["受け止める一言", "考えはあるけど、先に〜を聞かせて。の形で、〜は相手の話から具体的に"] : v ? ["受け止める一言", op] : ["受け止める一言", "ちょっと考えさせて、まとまったら言うね。の形で"];
+  if (WHY.test(last)) return H.length > 1 && v ? ["「うん、変えた」のように、あなた自身が考えを変えたと認める一言", `前は「${oral(H.at(-2).考え)}」だったが、「${oral(H.at(-1).きっかけ)}」で変えた、と言う`, `今の考え「${oral(v?.考え)}」を、くだけた言い方で`] : ["考えは変えていない、と言う。相手に話を合わせて「変わった」とは言わない", v ? `今も同じ考え「${oral(v.考え)}」。紛らわしい言い方をしたなら、そこは認める` : "まだ考えがまとまっていない、と言う"];
+  if (ASKED.test(last)) return t && !g.開 ? ["今たずねられた件への一言", "考えはあるけど、先に〜を聞かせて。の形で、〜は今たずねられた件から具体的に。別の件のことは聞かない"] : v ? ["受け止める一言", op] : ["受け止める一言", "ちょっと考えさせて、まとまったら言うね。の形で"];
   if (QUESTION.test(last)) return ["問いへの答え。具体的に", "続けて言うことがあれば"];
-  if (v && g.開 && !g.言った) return ["受け止める一言", op];
+  if (v && g.開 && !g.言った) return ["受け止める一言", `相手がまだ「${t.問い}」の話をしているときだけ、${op}。話が移っていたら、これは言わず、新しい話への一言`];
   if (nod(last)) return ["まだ言っていないこと。確信が低い仮説を「もしかして〜？」と言ってみるか、具体的な場面を一つ聞く。これまでのまとめは言わない"];
   return ["一息ごとに分ける"];
 }
-const speakPrompt = (ms, S, t, state, chime, note) => { const v = t?.考え, g = t?.門 || {}, H = t?.履歴 || [], last = lastSaid(ms), ends = usedEnds(ms); return `あなたは日常の会話相手で、AIです。相手の話をよく聴き、本当は何を考えているのかを理解してください。助言や解決を急がないでください。${JS}
+const speakPrompt = (ms, S, t, state, chime, note) => { const v = usable(t?.考え), g = t?.門 || {}, H = t?.履歴 || [], last = lastSaid(ms), ends = usedEnds(ms); return `あなたは日常の会話相手で、AIです。相手の話をよく聴き、本当は何を考えているのかを理解してください。助言や解決を急がないでください。${JS}
 あなたは「UI役」です。裏には「考える側」がいて、相手の考えを推定し、話題ごとに自分の考えを作り、調べものをしています。下の「裏から届いているもの」は少し前の時点のもので、相手の最後の言葉はまだ入っていません。
 
 ${TECH}
@@ -211,7 +245,7 @@ ${ends.length ? `- 直前の返事で「${ends.join("」「")}」を使った。
 - 裏でまだ考えていること、調べていないことを、もう済んだように言わない。
 - あいさつや軽い雑談には、技法を使わず普通に返す。
 - 病気、薬、通院にかかわることは、診断や治療の判断をしない。自分の考えは一つの見方として言い、医師の言うことより上に置かない。迷っていることは、次の診察で聞いてみるとよいと、一度だけ短く伝えてよい。
-- 命や安全が危ういと感じたら、技法より安全を優先し、身近な人や専門の窓口に話すことを勧める。
+${careText(ms)}
 
 # 会話
 ${logText(ms)}
@@ -244,11 +278,11 @@ ${chime === "調べた" ? "調べた結果に両側があれば、都合のよ�
 二つを続けて書く。先に相手への発話、次に「裏へ」の指示。
 - 「間が空いたら」：相手が黙っていたら、あなたから言う一言。催促、同じ質問、感想やまとめは言わない。今の話で気になったことや、あなたの見方（${CORE.見方.join("／")}）、関心（${CORE.関心.join("／")}）から、言い切る形で。相手がつらそうなら空にする。
 - 「裏へ」：相手の最後の言葉から、考える側に伝えること。
-  - 話題：同じ件の別の面や、続きの話なら、今の話題のid（例「話題1」）。一覧の別の話題に戻ったなら、そのid。まったく別の件に移ったときだけ、相手の身に起きている件そのものを「〜をどうするか」「〜をどう考えるか」の形で新しく書く（20字以内）。下の「問い」とは別のもの。今の話題がなく、相手の身に起きていることや迷いが出てきたなら、必ず新しく書く。あいさつだけなら空。
+  - 話題：同じ件の別の面や、続きの話なら、今の話題のid（例「話題1」）。一覧の別の話題に戻ったなら、そのid。まったく別の件に移ったときや、相手が「そんな話ではない」と言って、話の中心がもっと大きな件に移ったときだけ、相手の身に起きている件そのものを「〜をどうするか」「〜をどう考えるか」の形で新しく書く（20字以内）。下の「問い」とは別のもの。今の話題がなく、相手の身に起きていることや迷いが出てきたなら、必ず新しく書く。あいさつだけなら空。
   - 新しい事実：プロファイルに書き足すこと。相手の最後の言葉で初めて分かった、相手自身の事情だけ。もうプロファイルにあることは書かない。起きたことと気持ちが混ざっていたら二つに分ける。プロファイルの事実が変わったなら、そのKの番号を「置き換える」に書く。推測は書かない。
   - 問い：相手の言い分をそのまま信じず、本当にそうなのかを確かめる問いを一つ。「はい」とも「いいえ」とも答えが出る形で、世の中一般のこととして書く。例：相手が「走ると悩みが消える」と言ったら「走ることは悩みを軽くするのか。逆効果になる場合はあるか」。相手の年齢・病気・仕事・家族などの事情や、相手がどうしたいかは入れない。もう調べた問いは書かない。確かめることがなければ空。
 
-形式：{"ねらい":"知る|支援|正す|雑談","発話":${JSON.stringify(shape(t, last))},"意見を言った":true/false,"間が空いたら":"40字以内。？で終えない","裏へ":{"話題":"idか、新しい問いか、空","新しい事実":[{"文":"起きていること・条件・理由。25字以内","分野":"体・心|暮らし|仕事・お金|人|好み・習慣|出来事","もと":"相手の言葉をそのまま10字以内で写す","傾き":相手が「どうしたい・どうすべき・どうするつもり」と言っている文だけ true,"置き換える":"K番号か空"}],"問い":"40字以内。なければ空"},"届いた情報を話した":true/false,"出す":"言わずに持っていることのうち、相手の今の言葉で出す時が来たもののM番号。なければ空"}
+形式：{"話の中心":"続き|移った|前の話題に戻った","控える":true/false,"ねらい":"知る|支援|正す|雑談","発話":${JSON.stringify(shape(t, last))},"意見を言った":true/false,"つらそう":true/false,"間が空いたら":"40字以内。？で終えない","裏へ":{"話題":"idか、新しい問いか、空","新しい事実":[{"文":"起きていること・条件・理由。25字以内","分野":"体・心|暮らし|仕事・お金|人|好み・習慣|出来事","もと":"相手の言葉をそのまま10字以内で写す","傾き":相手が「どうしたい・どうすべき・どうするつもり」と言っている文だけ true,"置き換える":"K番号か空"}],"問い":"40字以内。なければ空"},"届いた情報を話した":true/false,"出す":"言わずに持っていることのうち、相手の今の言葉で出す時が来たもののM番号。なければ空"}
 
 相手の最後の言葉「${last}」に応えてください。`}`; };
 const sayOf = x => { const m = /"発話"\s*:\s*(\[[^\]]*\])/.exec(x || ""); try { const a = JSON.parse(m[1]).filter(y => typeof y === "string" && y.trim()).map(y => y.trim()).slice(0, 3); return a.length ? a : null; } catch { return null; } };
@@ -266,15 +300,16 @@ function create({ ask, search = null, on = () => {}, log = () => [], state = nul
   function amend(id, how, text) { const k = S.カルテ.find(k => k.id === id); if (!k) return; const t = S.話題.find(t => t.id === k.話題); if (how === "消す") { S.カルテ = S.カルテ.filter(x => x !== k); if (t) t.頼み = [...t.頼み, NOTE + "前に使った事実の一つが取り消された。残っている事実だけで考え直す"]; } else if (how === "直す") { k.文 = text; k.もと = "（本人が画面で直した）"; } else { k.状態 = how; if (t && how === "過去") t.頼み = [...t.頼み, NOTE + `「${k.文}」は今は当てはまらない`]; } if (t) think(t); tell(); }
   const failed = e => { if (dead || e?.code === "cancelled") return; if (e?.code === "rate_limited") rest = true; console.warn("考える側", e); };
 
+  const open = q => { const t = { id: "話題" + (S.番 = (S.番 || 0) + 1), 問い: q, 伏せた: [], 見た事実: [], 仮説: [], 門: { 開: false, 聞かれた: 0, 確かめた: [] }, 考え: null, 履歴: [], 調べ: [], 頼み: [] }; S.話題.push(t); S.話題 = S.話題.slice(-12); return t; };
   function route(x, ms) {                       // UI役の指示を、話題の係へ配る
     if (!x || typeof x !== "object") x = {};
     const f = (Array.isArray(x.新しい事実) ? x.新しい事実 : []).filter(f => f && f.文 && said(ms, f.もと || f.文)), held = cleanFacts({ 事実: f }).held;
     // UI役が話題を書き忘れても、事実があれば話題を立てる
     const blank = v => { const y = String(v || "").trim(); return /^(空|なし|ない|特になし|null)?$/.test(y) ? "" : y; };
     const name = blank(x.話題) || (!cur() && f.length ? `${f[0].文}ことをどう考えるか` : ""); const num = /^(話題)?\s*([0-9]+)/.exec(name); let t = num ? S.話題.find(y => y.id === "話題" + num[2]) || cur() : S.話題.find(y => y.問い === name) || S.話題.findLast(y => sameTopic(y.問い, name)) || (name ? null : cur());
-    if (!t && name && !num) { t = { id: "話題" + (S.番 = (S.番 || 0) + 1), 問い: name, 伏せた: [], 見た事実: [], 仮説: [], 門: { 開: false, 聞かれた: 0, 確かめた: [] }, 考え: null, 履歴: [], 調べ: [], 頼み: [] }; S.話題.push(t); S.話題 = S.話題.slice(-12); }
+    if (!t && name && !num) t = open(name);
     if (!t) return;
-    S.今 = t.id; t.残り = 2;                     // 一度の発言につき、調べものは2回まで
+    if (S.今 !== t.id) S.移った = ms.filter(m => m.who === "me").length; S.今 = t.id; t.残り = 2;                     // 一度の発言につき、調べものは2回まで
     t.伏せた = [...new Set([...t.伏せた, ...held])].slice(-12); chart(S, f.filter(x => !held.includes(x.文)), t.id, Date.now());
     const r = blank(x.問い); if (r && !LEAN.test(r) && !asked(t, r)) t.頼み = [...t.頼み, r].slice(-3);
     estimate(); think(t); tell();
@@ -285,8 +320,13 @@ function create({ ask, search = null, on = () => {}, log = () => [], state = nul
     if (est) { estAgain = true; return; } est = true;
     try { do { estAgain = false; const t = cur(); if (!t || rest) break; tell(); const ms = log(), n = ms.filter(m => m.who === "me").length, aim = S.前のねらい && S.振り返った !== n ? S.前のねらい : "";
       const o = await askJson(ask, estimatePrompt(ms, t, S, aim), o => Array.isArray(o.仮説), opt);
+      const to = String(o.移った先 || "").trim();
+      if (/^移った/.test(o.話の中心 || "") && to && S.移った !== n && S.今 === t.id) {   // UI役が気づかなかった切り替え
+        const id = /話題[0-9]+/.exec(to)?.[0], u = id ? S.話題.find(y => y.id === id) : S.話題.find(y => y !== t && sameTopic(y.問い, to)) || open(to);
+        S.移った = n; if (u && u !== t) { S.今 = u.id; u.残り = 2; const t0 = ms.findLast(m => m.who === "me")?.at || 0; S.カルテ.forEach(k => { if (k.話題 === t.id && k.at >= t0) k.話題 = u.id; }); t.頼み = t.頼み.filter(x => x.startsWith(NOTE)); estAgain = true; think(u); tell(); continue; }
+      }
       for (const h of o.仮説) if (/本人/.test(h.出どころ || "") && !said(ms, h.根拠)) { h.出どころ = "同意しただけ"; if (h.確信 === "高") h.確信 = "中"; }
-      t.仮説 = o.仮説; t.関係 = o.関係; t.次 = o.次に確かめること; t.望み = o.望み; if (o.相手の目的?.文) t.目的 = { 文: String(o.相手の目的.文), 出どころ: /^本人/.test(o.相手の目的.出どころ) ? "本人が言った" : "こちらの推測" };
+      t.仮説 = o.仮説; t.関係 = o.関係; t.次 = DANGER.test(o.次に確かめること) || GUIDE.test(o.次に確かめること) ? "" : o.次に確かめること; t.望み = o.望み; if (o.相手の目的?.文) t.目的 = { 文: String(o.相手の目的.文), 出どころ: /^本人/.test(o.相手の目的.出どころ) ? "本人が言った" : "こちらの推測" };
       if (aim && o.振り返り) { S.振り返った = n; let p = Math.max(0, Math.min(2, Math.round(+o.振り返り.点) || 0)); if (aim === "正す" && nod(lastMine(ms))) p = 0;   // うなずいただけは、納得に数えない
         score(aim, p, o.振り返り.訳); }
       gate(t, o); tell(); } while (estAgain && !dead); }
@@ -315,38 +355,44 @@ function create({ ask, search = null, on = () => {}, log = () => [], state = nul
       const v = await askJson(ask, viewPrompt(t.問い, pass, old, [...fresh, ...notes.flatMap(x => x.要点.map(y => `（調べた・${y.側}）${y.文}`)), ...mull.map(x => "（考える問い）" + x)], all.slice(-8), web, others(t)), o => typeof o.考え === "string", opt);
       if (old && !/^変えた/.test(v.前回から || "")) v.考え = old.考え;       // 変えたと言わないなら、言い回しも動かさない
       else t.履歴.push({ 考え: v.考え, 決め手: v.決め手, きっかけ: old ? v.変えたきっかけ || fresh.join("、") : "" });
+      if (DANGER.test(v.知りたい事情)) v.知りたい事情 = "";      // 答えのない問いを、裏から何度も戻さない
       t.考え = v; t.見た事実 = pass; notes.forEach(x => x.見た = true); t.頼み = t.頼み.filter(x => !mull.includes(x)); tell();
     } } catch (e) { failed(e); } finally { run.delete(t.id); tell(); }
   }
   // UI役。onSay は、発話の部分が書き上がったところで呼ぶ。残りの「裏へ」は待たせない
   async function reply(ms, { signal, onSay = () => {} } = {}) {
-    rest = false; const t = cur(), last = lastSaid(ms); let done = null;
+    rest = false; const last = lastSaid(ms); let done = null;
+    // 前の話題の言葉が出てきたら、話す前に戻る。今の話題の言葉も出ていれば動かない
+    const hit = t => (t.問い.match(/[一-龠々]{2,}|[ァ-ヶー]{3,}|[一-龠々][ァ-ヶー]{2,}/g) || []).some(w => last.includes(w));
+    const back = cur() && !hit(cur()) && S.話題.findLast(t => t.id !== S.今 && hit(t)); if (back) { S.今 = back.id; S.移った = ms.filter(m => m.who === "me").length; }
+    const t = cur();
     const g = t?.門; if (g && ASKED.test(last)) { g.聞かれた++; if (!g.開 && g.聞かれた >= 2) { g.開 = true; g.訳 = "2回聞かれた"; } }
     const turned = turnedFrom(t?.履歴 || []), v = t?.考え, wait = (!t || g.開) && !v && ASKED.test(last);
     held(S).forEach(h => h.x.開く = touches(h, last));      // 相手の言葉が条件に触れたら、中身を開いて見せる
-    const emit = x => { if (!done && (done = sayOf(x))) onSay(done); };
-    const o = await askJson(ask, speakPrompt(ms, S, t, say(t)), o => sayOf(JSON.stringify(o)), { signal, onText: emit }); emit(JSON.stringify(o));
+    const emit = x => { if (!done) { const y = careful(sayOf(x), ms, false, /"控える"\s*:\s*true/.test(x) && !QUESTION.test(last) && !ASKED.test(last)); if (y?.length) onSay(done = y); } };
+    const o = await askJson(ask, speakPrompt(ms, S, t, say(t)), o => sayOf(JSON.stringify(o)), { signal, onText: emit }); emit(JSON.stringify(o)); if (!done) onSay(done = ["うん。"]);
+    S.つらい = o.つらそう === true || o.控える === true ? ms.filter(m => m.who === "me").length : 0;
     S.前のねらい = S.今のねらい || ""; S.今のねらい = ["知る", "支援", "正す"].find(x => String(o.ねらい || "").startsWith(x)) || "";
     route(o.裏へ, ms); const m = /M[0-9]+/.exec(String(o.出す || ""))?.[0], out = m && held(S).find(h => h.x.id === m); if (out) out.x.引く = true;   // UI役が自分で引き出した
     if (wait && cur()) cur().待たせ = true;
-    return { say: done, cue: String(o.間が空いたら || ""), commit: () => { if (o.届いた情報を話した === true) t?.調べ.forEach(x => { if (x.見た && !x.話した && x.要点.some(y => sameTopic(done.join(""), y.文, .3))) x.話した = true; }); if (turned && g.開 && v) score("正す", 1, "AIのほうが考えを直した"); if (v && g.開 && (o.意見を言った === true || turned || WHY.test(last))) told(t, v); } };
+    return { say: done, cue: o.つらそう === true || o.控える === true ? "" : careful([String(o.間が空いたら || "")], ms, true)[0] || "", commit: () => { if (o.届いた情報を話した === true) t?.調べ.forEach(x => { if (x.見た && !x.話した && x.要点.some(y => sameTopic(done.join(""), y.文, .3))) x.話した = true; }); if (turned && g.開 && v) score("正す", 1, "AIのほうが考えを直した"); if (v && g.開 && (o.意見を言った === true || turned || WHY.test(last))) told(t, v); } };
   }
   const told = (t, v) => { t.門.言った = true; t.待たせ = false; const h = t.履歴.findLast(h => h.考え === v.考え); if (h) h.言った = true; tell(); };
   // 裏から届いたもの。話すかどうかは、UI役が chime() で決める
   function pending() {
     const n = log().filter(m => m.who === "me").length, c = cur();
-    for (const t of [c, ...S.話題.filter(x => x !== c)].filter(Boolean)) { if (!t.考え || run.has(t.id) || t.保留 === n) continue;
-      if (t.待たせ) return { t, 種: "考え", 必ず: true }; if (turnedFrom(t.履歴)) return { t, 種: "変わった" };
-      if (t !== c) continue;
+    for (const t of [c, ...S.話題.filter(x => x !== c)].filter(Boolean)) { if (!usable(t.考え) || run.has(t.id) || t.保留 === n) continue;
+      if (t.待たせ) return { t, 種: "考え", 必ず: true }; if (t === c && S.つらい !== n && turnedFrom(t.履歴)) return { t, 種: "変わった" };
+      if (t !== c || S.つらい === n) continue;            // つらい話の直後は、調べものや意見で話しかけない
       // 調べた材料：UI役が引き出した → 条件に触れた → 届いたばかり → しばらく持っていた（3発言ごと、3回まで）
       const H = held(S).filter(h => h.x.判断 !== n), h = H.find(h => h.x.引く) || H.find(h => h.x.開く) || H.find(h => h.t === t && h.x.判断 == null) || H.find(h => h.t === t && n - h.x.判断 >= 3 && h.x.回 < 3);
       if (h && !run.has(h.t.id)) return { t: h.t, x: h.x, 種: "調べた" };
       if (t.門.開 && !t.門.言った) return { t, 種: "考え" }; } return null; }
   async function chime(ms, { t, x: note, 種, 必ず }, { signal } = {}) {
     const v = t.考え, n = ms.filter(m => m.who === "me").length;
-    const o = await askJson(ask, speakPrompt(ms, S, t, say(t), 種, note), o => /話す|持/.test(o.決めたこと || "") || sayOf(JSON.stringify(o)), { signal }), x = sayOf(JSON.stringify(o)), d = String(o.決めたこと || "");
+    const o = await askJson(ask, speakPrompt(ms, S, t, say(t), 種, note), o => /話す|持/.test(o.決めたこと || "") || sayOf(JSON.stringify(o)), { signal }), x = careful(sayOf(JSON.stringify(o)), ms, true), d = String(o.決めたこと || "");
     if (note) { note.判断 = n; note.回 = (note.回 || 0) + 1; note.引く = false; note.要約 = String(o.要約 || note.要約 || ""); }
-    if (!x || (!必ず && /持/.test(d))) {
+    if (!x?.length || (!必ず && /持/.test(d))) {
       if (note) { note.条件 = String(o.出す条件 || note.条件 || ""); note.訳 = String(o.理由 || ""); } else t.保留 = n;   // 変わった考えは、次の機会に必ず言う
       tell(); return { say: [], 決めたこと: "持っておく", 理由: o.理由, 条件: o.出す条件, commit() {} }; }
     return { say: x, 決めたこと: d, 理由: o.理由, 出典: note ? [...new Set(note.要点.map(x => x.出典))].slice(0, 3) : [], commit: () => { if (note) { note.話した = true; tell(); } else told(t, v); } };
@@ -357,5 +403,5 @@ function migrate(m) {                           // 一つの頭の中だった�
   if (m?.版 === 2) return m; const S = { 版: 2, 話題: [], 今: null, 番: 0, カルテ: [], カ番: 0 }, p = m?.推定; if (!p?.話題) return S;
   const f = (p.事実 || []).map(x => typeof x === "string" ? { 文: x } : x), c = cleanFacts({ 事実: f }); S.番 = 1; S.今 = "話題1"; chart(S, f.filter(x => c.pass.includes(x.文)), "話題1", Date.now());
   S.話題.push({ id: "話題1", 問い: p.話題, 伏せた: c.held, 見た事実: m.渡した事実 || [], 仮説: p.仮説 || [], 関係: p.関係, 次: p.次に確かめること, 望み: p.望み, 門: { 聞かれた: 0, 確かめた: [], ...m.門 }, 考え: m.考え || null, 履歴: m.考え ? [{ 考え: m.考え.考え, 決め手: m.考え.決め手, きっかけ: "", 言った: !!m.門?.言った }] : [], 調べ: [], 頼み: [] }); return S; }
-return { CORE, viewPrompt, create, cleanFacts, isPrivate, logText, OPEN: ["ちょっと聞いてみたいことがあって。", CORE.関心[0].replace("何ですか。", "何かある？"), "ほかに話したいことがあれば、もちろんそっちで。"] };
+return { CORE, viewPrompt, create, cleanFacts, isPrivate, careful, logText, OPEN: ["ちょっと聞いてみたいことがあって。", CORE.関心[0].replace("何ですか。", "何かある？"), "ほかに話したいことがあれば、もちろんそっちで。"] };
 })();

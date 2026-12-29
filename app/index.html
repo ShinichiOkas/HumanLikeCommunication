@@ -160,7 +160,7 @@ function idle(me, since = Date.now()) {
   idleT = setTimeout(async () => {
     if (me !== turn) return; const quiet = Date.now() - Math.max(since, typedAt);
     if (speaking || document.hidden || $("box").value.trim()) return idle(me, Math.max(since, typedAt));
-    const p = quiet > 6000 && chimed < 2 && brain.pending();
+    const w = quiet > 6000 && brain.pending(), p = w && (!chimed || w.必ず && chimed < 2) && w;   // 返事がないまま重ねない
     if (p) { try { const c = await brain.chime(ms.slice(), p); if (me !== turn || $("box").value.trim()) return me === turn && idle(me); if (c.say.length) { chimed++; cue = ""; if (await speak(c.say, me, { 自分から: true, 出典: c.出典, trace: { 種: p.種, 理由: c.理由, ...trace() } })) c.commit(); } } catch (e) { console.error(e); return; } return me === turn && idle(me); }
     if (quiet > 40000 && cue && !chimed) { const t = cue; cue = ""; chimed++; await speak([t], me, { 自分から: true }); }
     if (me === turn && quiet < 600000) idle(me, since);

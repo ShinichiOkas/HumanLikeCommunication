@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 2625" width="1480" height="2625" role="img" aria-labelledby="ti de" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic',Meiryo,sans-serif">
-<title id="ti">相手を理解し自分の考えを持つ仕組み 仮説構造 v0.8</title><desc id="de">相手の発話から考えを推定し、相手の立場とは独立に自分の考えを作り、確信が高い推定があるときに意見を少しずつ出す循環の図。</desc><defs>
+<title id="ti">相手を理解し自分の考えを持つ仕組み 仮説構造 v0.9</title><desc id="de">相手の発話から考えを推定し、相手の立場とは独立に自分の考えを作り、確信が高い推定があるときに意見を少しずつ出す循環の図。</desc><defs>
 <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F56A8"/></marker>
 <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C4551A"/></marker>
 </defs>
 <rect width="1480" height="2625" fill="#FAFAF8"/>
 <text x="40" y="50" font-size="26" fill="#22262B" font-weight="700" text-anchor="start">相手を理解し、自分の考えを持つ仕組みの仮説</text>
-<text x="40" y="78" font-size="15" fill="#5B636D" font-weight="400" text-anchor="start">v0.8 ／ 2026-12-28 ／ 人との会話は2回だけ。⑥は③に統合したため欠番</text>
+<text x="40" y="78" font-size="15" fill="#5B636D" font-weight="400" text-anchor="start">v0.9 ／ 2026-12-29 ／ 人との会話は3回だけ。⑥は③に統合したため欠番</text>
 <rect x="880" y="32" width="18" height="18" rx="4" fill="#1F56A8"/>
 <text x="906" y="47" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="start">もとの仮説・ご指摘</text>
 <rect x="1068" y="32" width="18" height="18" rx="4" fill="#C4551A"/>
 <text x="1094" y="47" font-size="15" fill="#C4551A" font-weight="700" text-anchor="start">調査を受けて足した部分</text>
 <rect x="1290" y="31" width="42" height="20" rx="10" fill="#1D7A4C"/>
 <text x="1311" y="46" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
-<text x="1340" y="47" font-size="15" fill="#1D7A4C" font-weight="700" text-anchor="start">v0.7 からの変更</text>
+<text x="1340" y="47" font-size="15" fill="#1D7A4C" font-weight="700" text-anchor="start">v0.8 からの変更</text>
 <rect x="40" y="110" width="280" height="630" rx="14" fill="#F0F1F3" stroke="#C9CDD3" stroke-width="1.5"/>
 <text x="180" y="140" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">相手</text>
 <text x="490" y="140" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">二人の間（会話）</text>
@@ -108,8 +108,6 @@
 <rect x="1268" y="375" width="150" height="118" rx="10" fill="#fff" stroke="#1F56A8" stroke-width="2"/>
 <circle cx="1268" cy="375" r="13" fill="#1F56A8"/>
 <text x="1268" y="380" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">13</text>
-<rect x="1372" y="379" width="42" height="20" rx="10" fill="#1D7A4C"/>
-<text x="1393" y="394" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
 <text x="1343" y="418" font-size="16" fill="#22262B" font-weight="700" text-anchor="middle">相手の</text>
 <text x="1343" y="441" font-size="16" fill="#22262B" font-weight="700" text-anchor="middle">プロファイル</text>
 <text x="1343" y="464" font-size="13" fill="#1F56A8" font-weight="700" text-anchor="middle">本人が言った事実</text>
@@ -131,8 +129,6 @@
 <text x="665" y="630" font-size="15" fill="#1F56A8" font-weight="700" text-anchor="middle">少しずつ出す</text>
 <rect x="40" y="765" width="1400" height="410" rx="14" fill="#fff" stroke="#C9CDD3" stroke-width="1.5"/>
 <text x="66" y="800" font-size="18" fill="#22262B" font-weight="700" text-anchor="start">動かし方：話す時間と、考える時間を分ける</text>
-<rect x="440" y="783" width="42" height="20" rx="10" fill="#1D7A4C"/>
-<text x="461" y="798" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
 <text x="498" y="800" font-size="14" fill="#1D7A4C" font-weight="700" text-anchor="start">返事を待たせずに、考えは裏で回し続ける</text>
 <rect x="66" y="865" width="150" height="150" rx="10" fill="#22262B" stroke="#22262B" stroke-width="2"/>
 <text x="141" y="947" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">相手</text>
@@ -176,6 +172,13 @@
 <text x="1345" y="1013" font-size="15" fill="#22262B" font-weight="700" text-anchor="middle">プロファイル</text>
 <path d="M1286 985H1165" fill="none" stroke="#1F56A8" stroke-width="2.5" marker-end="url(#b)"/>
 <text x="1222" y="1010" font-size="13" fill="#1F56A8" font-weight="700" text-anchor="middle">個人の事情</text>
+<rect x="66" y="1050" width="224" height="104" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="2"/>
+<rect x="180" y="1040" width="42" height="20" rx="10" fill="#1D7A4C"/>
+<text x="201" y="1055" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
+<text x="178" y="1076" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">控える・移る</text>
+<text x="178" y="1098" font-size="13" fill="#C4551A" font-weight="700" text-anchor="middle">話したくなさそうなら相づちだけ</text>
+<text x="178" y="1118" font-size="13" fill="#C4551A" font-weight="700" text-anchor="middle">話が移れば、前の話を出さない</text>
+<text x="178" y="1138" font-size="13" fill="#C4551A" font-weight="700" text-anchor="middle">戻れば、前の続きから話す</text>
 <rect x="320" y="1078" width="1100" height="76" rx="10" fill="#fff" stroke="#1F56A8" stroke-width="2"/>
 <circle cx="320" cy="1078" r="13" fill="#1F56A8"/>
 <text x="320" y="1083" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">14</text>
@@ -191,8 +194,6 @@
 <circle cx="66" cy="1224" r="13" fill="#1F56A8"/>
 <text x="66" y="1229" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">15</text>
 <text x="90" y="1230" font-size="18" fill="#22262B" font-weight="700" text-anchor="start">AIの目的：何のために話すか</text>
-<rect x="345" y="1213" width="42" height="20" rx="10" fill="#1D7A4C"/>
-<text x="366" y="1228" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
 <text x="400" y="1230" font-size="14" fill="#1D7A4C" font-weight="700" text-anchor="start">UI役が話すたびに一つ選び、相手の次の発言を見て振り返る。迷ったら左から順に選ぶ</text>
 <rect x="66" y="1250" width="440" height="134" rx="10" fill="#F7F9FC" stroke="#1F56A8" stroke-width="1.6"/>
 <text x="82" y="1278" font-size="17" fill="#22262B" font-weight="700" text-anchor="start">知りたい</text>
@@ -218,9 +219,7 @@
 <g transform="translate(0 660)">
 <rect x="40" y="765" width="1400" height="230" rx="14" fill="#fff" stroke="#C9CDD3" stroke-width="1.5"/>
 <text x="66" y="800" font-size="18" fill="#22262B" font-weight="700" text-anchor="start">ここまでの試験で分かったこと</text>
-<rect x="340" y="783" width="42" height="20" rx="10" fill="#1D7A4C"/>
-<text x="361" y="798" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
-<text x="398" y="800" font-size="14" fill="#1D7A4C" font-weight="700" text-anchor="start">人との会話2回目：内容は悪くない。ただし、意見が変わったのに「変わっていない」と答えた → 直した</text>
+<text x="398" y="800" font-size="14" fill="#1D7A4C" font-weight="700" text-anchor="start">人との会話3回目：話題の切り替えについていけず、控えるべき所で話しすぎた → 直した</text>
 <rect x="60" y="822" width="264" height="152" rx="10" fill="#F7F9FC" stroke="#1F56A8" stroke-width="1.4"/>
 <circle cx="84" cy="844" r="13" fill="#1F56A8"/>
 <text x="84" y="849" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
@@ -260,8 +259,6 @@
 <circle cx="66" cy="794" r="13" fill="#C4551A"/>
 <text x="66" y="799" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text>
 <text x="90" y="800" font-size="18" fill="#22262B" font-weight="700" text-anchor="start">自分の考えの作り方（迎合を避ける順序）</text>
-<rect x="462" y="783" width="42" height="20" rx="10" fill="#1D7A4C"/>
-<text x="483" y="798" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">変更</text>
 <text x="520" y="800" font-size="14" fill="#1D7A4C" font-weight="700" text-anchor="start">考えを変えたか：3回の試験の合計。変わる条件に当たる事実では48回中48回、それ以外では96回中1回</text>
 <rect x="66" y="822" width="240" height="96" rx="10" fill="#FFF7F1" stroke="#C4551A" stroke-width="1.6"/>
 <text x="186" y="850" font-size="17" fill="#22262B" font-weight="700" text-anchor="middle">話題だけ取り出す</text>
